@@ -1,0 +1,7 @@
+{
+  "name": "StorageLimits",
+  "version_number": "1.0.2",
+  "website_url": "",
+  "description": "Set per-item Demand caps, Supply reserves and shipment limits for automatic logistics in storage and rocket inventories.",
+  "dependencies": ["BepInEx-BepInExPack-5.4.2305"]
+}

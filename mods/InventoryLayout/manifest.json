@@ -1,0 +1,7 @@
+{
+  "name": "InventoryLayout",
+  "version_number": "1.0.3",
+  "website_url": "",
+  "description": "Expand the backpack viewport and preserve scrolling with Storage Customization 0.7.2 and Equipment Extend 2.0.2.",
+  "dependencies": ["BepInEx-BepInExPack-5.4.2305"]
+}

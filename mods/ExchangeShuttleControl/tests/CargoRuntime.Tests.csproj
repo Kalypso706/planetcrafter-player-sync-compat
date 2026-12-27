@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <RestoreIgnoreFailedSources>true</RestoreIgnoreFailedSources>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="CargoRuntime.cs" />
+    <Compile Include="GameFixture.cs" />
+    <Compile Include="../Cargo.cs" />
+    <Compile Include="../CargoPolicy.cs" />
+  </ItemGroup>
+</Project>
