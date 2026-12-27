@@ -1,14 +1,36 @@
 # PlanetCrafter Player Sync
 
-[Download Player Sync for Windows or Linux](https://github.com/supere989/planetcrafter-player-sync/releases/latest)
+Play *The Planet Crafter* with a friend's mods through a normal Steam invitation. The host chooses a profile in their mod manager. When the guest accepts the invitation, Player Sync prepares the host's required files in a temporary profile **before the game starts**. The guest keeps their usual profile.
 
-Player Sync prepares compatible mod profiles for multiplayer in The Planet Crafter. Both players should use the same desktop and game bridge version.
+## Download Player Sync 1.2.1
 
-1. Close the game and quit Player Sync on both computers.
-2. Download the **Full-Auto** ZIP for your operating system under **Assets**. Extract the entire ZIP into a writable folder and start the launcher.
-3. Check **Game setup**. If your manager installs the bridge, use one matching ModConfMenu, Thunderstore or Vortex package. The Vortex Profiles extension is optional.
-4. Host an online world and send a fresh Steam invitation. Only join a host you trust. A session can download and run third-party mods.
+| System | Download and extract the entire ZIP | Start this file |
+| --- | --- | --- |
+| Windows x64 | [Full-Auto for Windows](https://github.com/supere989/planetcrafter-player-sync/releases/download/v1.2.1/PlanetCrafter-Player-Sync-Full-Auto-1.2.1-windows-x64.zip) | `player-sync.exe` |
+| Linux x64 with Proton | [Full-Auto for Linux](https://github.com/supere989/planetcrafter-player-sync/releases/download/v1.2.1/PlanetCrafter-Player-Sync-Full-Auto-1.2.1-linux-x64.zip) | `./player-sync` |
 
-The release notes include checksum instructions. Older installations should upgrade manually from this page. This repository contains downloads and installation information only. GitHub’s automatic source archives contain only the public download documentation.
+[Latest release](https://github.com/supere989/planetcrafter-player-sync/releases/latest) · [What's new in 1.2.1](https://github.com/supere989/planetcrafter-player-sync/releases/tag/v1.2.1) · [Setup and troubleshooting](SETUP.md)
 
-Player Sync is an independent community project. For support, contact [ANSR Labs](https://ansrlabs.org/contact/). Keep private reports, invitation codes and account details out of public posts.
+**Already installed?** Start Player Sync with the launcher above and leave the game closed. The launcher checks for signed updates and restarts when idle. Version 1.2.1 also updates the recognized Player Sync mod (the **bridge**) in the selected manager profile. [Update now or check progress](SETUP.md#update-player-sync).
+
+## First setup on both computers
+
+1. Close the game. Extract Full-Auto to a writable folder outside the game and start the launcher. Opening `player-sync-ui.exe` directly skips automatic updates.
+2. Select your Planet Crafter profile in your mod manager. Confirm the manager and profile in Player Sync. If **Game setup** is hidden, choose **Advanced Options**. Follow the prompts for BepInEx 5, ModConfMenu and one matching bridge. [See the Vortex and r2modman steps](SETUP.md#choose-your-manager).
+3. On the guest computer, open **Join a session** to check **Steam setup**. If Player Sync asks you to exit Steam, finish any games, choose **Steam → Exit** and leave Player Sync open. Reopen Steam when setup is ready.
+
+## Play together
+
+| Host | Guest |
+| --- | --- |
+| Choose **Host a session** in Player Sync. Load an online world and wait for the **Host** indicator. Use **Esc → Invite friends** in the game. | Leave Player Sync open and the game closed. Click **Play Game** once on your friend's Steam invitation. Confirm Steam's prompt if shown. |
+
+Steam handles the invitation. You don't need a separate Player Sync link or pairing code. Only accept invitations from hosts you trust. A modded session can download and run third-party code.
+
+If Steam opens the main menu or a mod is missing, [check the symptom and next step](SETUP.md#troubleshooting).
+
+## Help
+
+[Contact ANSR Labs](https://ansrlabs.org/contact/) for support. Keep invite codes, private reports and account details out of public posts.
+
+Player Sync is an independent community project. GitHub's **Source code** archives contain these documents. Use **Full-Auto** to install the application.
