@@ -1,0 +1,16 @@
+/dist/
+/build/
+/.cache/
+**/bin/
+**/obj/
+*.exe
+*.dll
+*.log
+*.pem
+*.key
+*.env
+.env*
+*.zip
+/state/
+/data/
+*.test

@@ -1,0 +1,79 @@
+.pack-plan, .pack-plan-report, .pack-plan-controls {
+  display: grid;
+  gap: 11px;
+  min-width: 0;
+}
+.pack-plan-controls { gap: 7px; }
+.pack-plan-controls label:not(:first-child) { margin-top: 5px; }
+.pack-plan-feedback:empty, .pack-plan-report:empty { display: none; }
+.pack-plan-summary, .pack-plan-item summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px 12px;
+}
+.pack-plan-summary { margin-top: 4px; }
+.pack-plan-list {
+  display: grid;
+  gap: 7px;
+  max-height: 40vh;
+  overflow: auto;
+  padding: 4px;
+  margin: 0 -4px;
+}
+.pack-plan-item {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 11px;
+}
+.pack-plan-item summary { cursor: pointer; }
+.pack-plan-item summary::before {
+  content: "";
+  display: block;
+  width: 7px;
+  height: 7px;
+  border: solid var(--muted);
+  border-width: 0 1px 1px 0;
+  transform: rotate(-45deg);
+}
+.pack-plan-item[open] summary::before { transform: translateY(-2px) rotate(45deg); }
+.pack-plan-build {
+  flex: 1 1 110px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: .88rem;
+  font-weight: 650;
+}
+.pack-plan-build small {
+  display: inline-block;
+  margin-inline-start: 8px;
+  color: var(--muted);
+  font-size: .75rem;
+  font-weight: 500;
+}
+.pack-plan-item dl, .pack-plan-item > p, .pack-plan-links { margin-top: 8px; }
+.pack-plan-item dd { overflow-wrap: anywhere; }
+.pack-plan-warnings, .pack-plan-manager {
+  display: grid;
+  gap: 5px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 11px 13px;
+}
+.pack-plan-warnings { border-color: #665538; }
+.pack-plan-warnings h3 { color: var(--amber); }
+.pack-plan-warnings ul {
+  margin: 0;
+  padding-inline-start: 18px;
+  color: var(--muted);
+  font-size: .83rem;
+  line-height: 1.5;
+}
+.pack-plan-warnings li + li { margin-top: 4px; }
+.pack-plan-actions { justify-content: flex-end; }
+
+@media (max-width: 480px) {
+  .pack-plan-item .badge { white-space: normal; }
+  .pack-plan-item .manager-steps { grid-template-columns: minmax(0, 1fr); }
+}

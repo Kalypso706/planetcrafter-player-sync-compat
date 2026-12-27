@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Player Sync maintainer desk</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/triage.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="name">PLANETCRAFTER PLAYER SYNC</p>
+      <h1>Maintainer desk</h1>
+      <label for="token">Maintainer token</label>
+      <input type="password" id="token" autocomplete="off" spellcheck="false">
+      <button id="connect" type="button">Load private reports</button>
+      <button id="lock" type="button">Lock maintainer desk</button>
+      <p id="feedback" role="status"></p>
+    </header>
+    <section class="card" aria-labelledby="profile-lookup">
+      <h2 id="profile-lookup">Player profile state</h2>
+      <p>Enter the profile reference provided by the player to review their saved mod setup.</p>
+      <form id="profile-lookup-form" autocomplete="off">
+        <label for="profile-reference">Player profile reference</label>
+        <input id="profile-reference" type="text" maxlength="64" minlength="64"
+               required pattern="[a-fA-F0-9]{64}" spellcheck="false">
+        <button id="load-profile" type="submit">Look up profile</button>
+        <button id="clear-profile" type="button">Clear profile</button>
+      </form>
+      <p id="profile-feedback" role="status"></p>
+      <section id="profile-state" aria-label="Saved profile state"></section>
+    </section>
+    <section class="card" aria-labelledby="publication">
+      <h2 id="publication">Publish manual repair</h2>
+      <p>For manually managed installations. Publish mod manager add-ons through the signed GitHub registry.</p>
+      <label for="patch">Signed patch JSON</label>
+      <input id="patch" type="file" accept=".json,application/json">
+      <label for="upstream">GitHub upstream, if applicable</label>
+      <input id="upstream" type="text" placeholder="OWNER/REPO" spellcheck="false">
+      <button id="publish" type="button">Publish patch</button>
+    </section>
+    <h2>Player reports</h2>
+    <section id="reports" aria-label="Private reports"></section>
+    <h2>Published repairs</h2>
+    <section id="patches" aria-label="Published repairs"></section>
+  </main>
+</body>
+</html>

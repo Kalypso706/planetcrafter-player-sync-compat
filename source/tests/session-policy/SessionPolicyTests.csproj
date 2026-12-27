@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../plugin/SessionPolicy.cs" Link="SessionPolicy.cs" />
+    <Compile Include="../../plugin/SessionSettingPolicy.cs" Link="SessionSettingPolicy.cs" />
+  </ItemGroup>
+</Project>

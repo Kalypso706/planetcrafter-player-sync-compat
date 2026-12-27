@@ -1,5 +1,7 @@
 # PlanetCrafter Player Sync
 
+[Source code](source/) · [Build instructions](source/docs/packaging.md) · [GPLv3 license](LICENSE)
+
 Play *The Planet Crafter* with a friend's mods through a normal Steam invitation. The host chooses a profile in their mod manager. When the guest accepts the invitation, Player Sync prepares the host's required files in a temporary profile **before the game starts**. The guest keeps their usual profile.
 
 ## Download Player Sync 1.2.1
@@ -28,6 +30,12 @@ Play *The Planet Crafter* with a friend's mods through a normal Steam invitation
 Steam handles the invitation. You don't need a separate Player Sync link or pairing code. Only accept invitations from hosts you trust. A modded session can download and run third-party code.
 
 If Steam opens the main menu or a mod is missing, [check the symptom and next step](SETUP.md#troubleshooting).
+
+## Source and license
+
+The [source snapshot](source/) includes the 1.2.1 desktop, in-game bridge, manager integration, services and tests, with the subsequent server dependency fix. Run build commands from the `source/` directory. The workflows there document the build and do not run on pushes to this repository.
+
+Player Sync’s original code is licensed under the [GNU General Public License version 3 only](LICENSE) (`GPL-3.0-only`). Third-party software and separately installed mods retain their own licenses.
 
 ## Help
 

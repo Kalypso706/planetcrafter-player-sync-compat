@@ -1,0 +1,15 @@
+# PlayerSync 1.0.2 development build for Windows
+
+Choose mods in Vortex. Deploy the assigned Planet Crafter profile, then open Game setup in PlayerSync and choose Capture assigned profile. Select Use snapshot for the isolated BepInEx copy. Return to Vortex selects the original deployment. The template selector uses the assigned profile ID, even when names are repeated.
+
+The extension writes enabled package IDs, folders and versions in vortex-template.json alongside the profile status. A capture requires a fresh matching profile, deployment, instance and host scope. With PlayerSync open on the Vortex installation, an existing snapshot and the game closed, the desktop checks for a new scope every 12 seconds. Capture manually after an in-place update that leaves the selection unchanged. Existing copies remain selectable. Identical package sets and versions reuse the existing snapshot. Configuration-only edits do not create new snapshots.
+
+This build targets the Windows hardlink deployment layout tested on this workstation. It copies the verified loader, supported patcher and plugin content. It can recover managed DLLs deployed under a matching package folder adjacent to BepInEx. Installers and other game-level executables stay out. Supported top-level configuration files are copied locally at creation. A template is local and may include personal settings. Do not distribute the Managed directory. PlayerSync checks declared hard dependencies and conflicts within the selection. Missing dependencies must be installed and enabled in Vortex. Host repair uses stored package files, preserves edited configuration and backs up changed DLLs next to the snapshot.
+
+## Development update
+
+For an existing matching 1.0.2 full-auto installation, close the game, Vortex, and PlayerSync including the tray application. Back up the monitor, Vortex extension and PlayerSync settings and profile library. The update ZIP contains the monitor under resources, the metadata reader under resources/library-tools, and Vortex extension 0.3.2 under playersync-vortex-profiles. Copy the resources tree over the matching desktop build. Copy BepInEx.dll and Mono.Cecil.dll from the installed BepInEx/core 5.4.23.6 into resources/library-tools alongside PlayerSync.Metadata.exe. Copy the extension files into the existing Vortex plugins/playersync-vortex-profiles folder. Restart Vortex, deploy the assigned profile, then start PlayerSync. This workstation was already updated.
+
+Build the monitor with the existing deploy/build.sh full-auto bridge overlay. Build deploy/library/ReadPlugins.cs with .NET Framework 4.8 csc using references to System.Web.Extensions.dll and Mono.Cecil.dll. Set the output name to PlayerSync.Metadata.exe. The reader runs from the library-tools directory, which must contain the matching BepInEx.dll for resolving attribute enums.
+
+The live test captured 14 enabled packages and verified 18 DLLs. Tests used a dry Steam launch command only. Gameplay and remote guest synchronization remain unverified.

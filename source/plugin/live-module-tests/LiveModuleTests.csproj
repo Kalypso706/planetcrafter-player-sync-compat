@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="modules/**/*.cs" />
+    <Reference Include="Newtonsoft.Json" HintPath="$(MSBuildToolsPath)/Newtonsoft.Json.dll" />
+    <Compile Include="../LiveModule.cs" Link="LiveModule.cs" />
+    <Compile Include="../LiveModuleRuntime.cs" Link="LiveModuleRuntime.cs" />
+    <Compile Include="../LiveModuleSdk.cs" Link="LiveModuleSdk.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json" HintPath="$(MSBuildToolsPath)/Newtonsoft.Json.dll" />
+    <Compile Include="../LiveRepairPolicy.cs" Link="LiveRepairPolicy.cs" />
+    <Compile Include="../LiveRepairSignals.cs" Link="LiveRepairSignals.cs" />
+    <Compile Include="../SteamFriendProtocol.cs" Link="SteamFriendProtocol.cs" />
+    <Compile Include="../CollisionPolicy.cs" Link="CollisionPolicy.cs" />
+    <Compile Include="../DroneDeliveryPolicy.cs" Link="DroneDeliveryPolicy.cs" />
+    <EmbeddedResource Include="../../internal/liverepair/catalog.json" LogicalName="PlayerSync.Repairs.v1" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,29 @@
+[Unit]
+Description=PlanetCrafter Player Sync coordination service
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+DynamicUser=yes
+StateDirectory=player-sync
+StateDirectoryMode=0700
+EnvironmentFile=/etc/player-sync/server.conf
+Environment=XDG_CONFIG_HOME=/var/lib/player-sync
+ExecStart=/usr/local/bin/sync-server -public -behind-proxy -public-host ${PLAYER_SYNC_HOST} -listen ${PLAYER_SYNC_LISTEN} -admin-listen 127.0.0.1:48122 -state /var/lib/player-sync
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+MemoryMax=640M
+TasksMax=96
+
+[Install]
+WantedBy=multi-user.target

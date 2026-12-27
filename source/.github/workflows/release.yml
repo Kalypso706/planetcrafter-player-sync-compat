@@ -1,0 +1,141 @@
+name: Compile Player Sync
+on:
+  workflow_dispatch:
+  push:
+    branches: ['release/**']
+    paths-ignore:
+      - '.github/workflows/manager-interaction.yml'
+      - 'tests/windows_vortex_manager.cjs'
+      - 'tests/windows_vortex_manager.ps1'
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  DOTNET_NOLOGO: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  preparation-service:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.27.5'
+          cache: false
+      - name: Test and compile the standalone preparation service
+        run: |
+          set -euo pipefail
+          go test -race -count=1 ./internal/preflight ./internal/presence ./internal/service ./internal/liverepair ./cmd/preflight-server
+          mkdir -p build/preparation
+          CGO_ENABLED=0 go build -trimpath -o build/preparation/player-sync-preflight ./cmd/preflight-server
+          cd build/preparation
+          sha256sum player-sync-preflight | tee SHA256SUMS.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: preparation-service-${{ github.sha }}
+          path: build/preparation/
+          if-no-files-found: error
+          retention-days: 14
+
+  bridge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.27.5'
+          cache: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+        with:
+          dotnet-version: '8.0.422'
+      - name: Compile the game bridge from source
+        run: |
+          set -euo pipefail
+          printf '{"sdk":{"version":"8.0.422","rollForward":"disable"}}\n' > global.json
+          dotnet --version
+          bash deploy/ci_bridge.sh
+          sha256sum build/plugin/PlayerSyncPlugin.dll | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Check game policies and version consistency
+        run: |
+          set -euo pipefail
+          export InventoryCecilPath="${NUGET_PACKAGES:-$HOME/.nuget/packages}/mono.cecil/0.11.6/lib/netstandard2.0/Mono.Cecil.dll"
+          for suite in plugin/invite-tests plugin/repair-tests plugin/drone-cargo-tests plugin/repair-channel-tests tests/steam-friends tests/session-policy tests/session-runtime tests/session-inventory; do
+            dotnet run --project "$suite" --configuration Release
+          done
+          for suite in test_release_parity test_package_defaults test_player_sync_lab; do
+            python3 -B -m unittest discover -s tests -p "$suite.py"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: compiled-bridge
+          path: build/plugin/PlayerSyncPlugin.dll
+          if-no-files-found: error
+          retention-days: 7
+
+  desktop:
+    needs: bridge
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.27.5'
+          cache: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+        with:
+          dotnet-version: '8.0.422'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: compiled-bridge
+          path: build/input
+      - name: Compile, test and package Windows and Linux
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends librsvg2-bin
+          printf '{"sdk":{"version":"8.0.422","rollForward":"disable"}}\n' > global.json
+          echo "Source commit $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          go version
+          node --version
+          dotnet --version
+          bash deploy/ci_package.sh build/input/PlayerSyncPlugin.dll
+      - name: Exercise packaged Linux monitor and manager contracts
+        run: python3 -B tests/ci_manager_checks.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: player-sync-${{ github.sha }}
+          path: build/release-assets/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+  windows:
+    needs: desktop
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.27.5'
+          cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: player-sync-${{ github.sha }}
+          path: build/release-assets
+      - name: Exercise packaged Windows monitor and manager contracts
+        run: python -B tests/ci_manager_checks.py

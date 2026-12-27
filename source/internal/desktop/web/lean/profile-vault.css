@@ -1,0 +1,24 @@
+.vault-entry { margin-top: 10px; }
+#profile-vault-dialog { width: min(760px, calc(100% - 24px)); }
+.vault-content > p { margin: 0; }
+.vault-support-choice { display: flex; align-items: center; gap: 8px; }
+.vault-support-choice input { margin-inline: 0; }
+.vault-review { padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
+.vault-review h3 { font-size: 1rem; margin: 0; }
+.vault-review p { margin: 8px 0; }
+.vault-reference-fields { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+#vault-reference-value { font-family: ui-monospace, monospace; }
+#vault-mods { display: grid; gap: 8px; list-style: none; padding: 0; margin: 4px 0; }
+#vault-mods > li { border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+.vault-mod-states { margin: 4px 0 0; }
+.vault-mod-body { display: grid; gap: 10px; }
+.vault-mod-body p, #vault-page-count { margin: 0; }
+.vault-mod-body summary { margin-bottom: 6px; }
+.vault-mod-settings { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 12px; margin: 0; }
+.vault-mod-settings dt { color: var(--muted); }
+.vault-mod-settings dd { margin: 0; }
+.vault-reason { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px; }
+.vault-reason select { margin-top: 4px; }
+@media (max-width: 450px) {
+  .vault-reference-fields, .vault-reason { grid-template-columns: 1fr; }
+}

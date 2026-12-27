@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="space" x2="0.87" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#132a34"/>
+      <stop offset="1" stop-color="#07141b"/>
+    </linearGradient>
+    <radialGradient id="planet" cx=".30" cy=".18" r=".86" gradientUnits="objectBoundingBox">
+      <stop stop-color="#81e5d1"/>
+      <stop offset=".44" stop-color="#309088"/>
+      <stop offset="1" stop-color="#123840"/>
+    </radialGradient>
+    <linearGradient id="orbit" x1="0" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox">
+      <stop stop-color="#67ada8"/>
+      <stop offset=".55" stop-color="#c1ffeb"/>
+      <stop offset="1" stop-color="#7ef6df"/>
+    </linearGradient>
+    <clipPath id="limb"><circle cx="126" cy="132" r="58"/></clipPath>
+  </defs>
+  <rect width="256" height="256" fill="url(#space)"/>
+  <rect x="9" y="9" width="238" height="238" rx="30" fill="none" stroke="#29505a" stroke-width="2"/>
+  <circle cx="73" cy="58" r="2" fill="#a0e8d5"/>
+  <circle cx="191" cy="68" r="2" fill="#83b6b4"/>
+  <circle cx="193" cy="188" r="2" fill="#76a4a6"/>
+  <path d="M173 43v14m-7-7h14M58 181v12m-6-6h12" fill="none" stroke="#61919a" stroke-width="2" stroke-linecap="round"/>
+  <path d="M39 166c10 20 59 14 109-11s83-60 71-77-59-15-109 10-82 60-71 78Z"
+        fill="none" stroke="#427f82" stroke-width="5"/>
+  <circle cx="126" cy="132" r="58" fill="url(#planet)" stroke="#72bdb3" stroke-width="2"/>
+  <g clip-path="url(#limb)">
+    <path d="M65 121c26-16 35 9 60-8 17-11 20-23 41-29 9-2 23 2 35 1M65 140c16-4 26 16 43 11 13-4 28-24 44-24 16 0 27 15 43 11"
+          fill="none" stroke="#a0efdb" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+    <path d="M74 170c26-12 27 15 52 10s25-19 54-17v33H74Z" fill="#0d3940" opacity=".68"/>
+  </g>
+  <path d="M40 155c-4 5-4 9-1 14 10 18 58 12 108-13 37-18 66-42 73-59"
+        fill="none" stroke="#0c262e" stroke-width="10" stroke-linecap="round"/>
+  <path d="M40 155c-4 5-4 9-1 14 10 18 58 12 108-13 37-18 66-42 73-59"
+        fill="none" stroke="url(#orbit)" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="218" cy="99" r="10" fill="#b8ffe8" stroke="#1a5557" stroke-width="4"/>
+  <circle cx="75" cy="178" r="7" fill="#8decd4" stroke="#173e47" stroke-width="3"/>
+</svg>

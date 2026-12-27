@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "hud-power",
+  "revision": 1,
+  "expires": 1798934400,
+  "revoked": false,
+  "target": "sangbigye.planetcrafter.hudmetrics",
+  "version": "1.1.0",
+  "sha256": "3ad96d4f9a35e6491c0757eb987e785c2dad2c87093154ef4a29386c01b0c5e7",
+  "hook": "hud.power",
+  "pattern": "{0} kW - {1} kW = {2} kW",
+  "guard": "0-1=2",
+  "output": "{1} kW / {0} kW"
+}

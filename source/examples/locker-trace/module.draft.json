@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "id": "locker-trace",
+  "revision": 1,
+  "expires": 0,
+  "revoked": false,
+  "target": "com.frozenshtoldts.inventorystacking",
+  "version": "2.0.7",
+  "sha256": "72d47d883099f72d7c13a6b4359aa9305f4e546c81bd6b626353ba6e770de184",
+  "moduleSha256": "",
+  "entry": "PlayerSyncExamples.LockerTrace",
+  "summary": "Trace locker deconstruction entry, completion and exceptions"
+}

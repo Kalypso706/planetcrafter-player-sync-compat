@@ -1,0 +1,26 @@
+.sidebar nav a[data-view="friends"] { padding-inline-start: 42px; }
+.friends-panel { margin-bottom: 16px; }
+.friends-content { display: grid; gap: 12px; padding: 14px 19px; min-width: 0; }
+.friends-content:empty { display: none; }
+.friends-content p, .friends-content li, #friend-share-body li { overflow-wrap: anywhere; }
+.friend-options { border: 0; margin: 0; min-width: 0; padding: 0; }
+.friend-options legend { padding: 0; margin-bottom: 7px; font-size: .8rem; font-weight: 650; }
+.friend-options .check { display: flex; align-items: flex-start; gap: 8px; margin: 6px 0; font-size: .85rem; line-height: 1.4; }
+.friend-options .check input { accent-color: var(--accent); margin-top: .24em; }
+.friend-picker { display: grid; gap: 7px; max-width: 410px; font-size: .85rem; }
+.friend-picker select { width: 100%; }
+.friends-content details, #friend-share-body details { padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.friends-content summary, #friend-share-body summary { cursor: pointer; font-size: .86rem; font-weight: 650; }
+.friend-list { display: grid; gap: 6px; margin: 8px 0 1px; padding-inline-start: 19px; }
+.friend-list li { font-size: .84rem; line-height: 1.4; }
+.friend-summary { margin-top: 4px; white-space: pre-wrap; }
+.friend-review-scroll { max-height: 25vh; overflow: auto; }
+.friend-consent { line-height: 1.5; font-size: .89rem; color: var(--muted); }
+.friend-countdown { font-variant-numeric: tabular-nums; }
+@media (min-width: 651px) {
+  .sidebar nav { overflow-y: auto; min-height: 0; }
+}
+@media (max-width: 650px) {
+  .sidebar nav a[data-view="friends"] { padding-inline-start: 8px; }
+  .friends-content { padding-inline: 13px; }
+}

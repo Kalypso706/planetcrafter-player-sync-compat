@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json" HintPath="$(MSBuildToolsPath)/Newtonsoft.Json.dll" />
+    <Compile Include="../../plugin/SteamFriendProtocol.cs" Link="SteamFriendProtocol.cs" />
+    <Compile Include="../../plugin/SteamFriendPolling.cs" Link="SteamFriendPolling.cs" />
+    <Compile Include="../../plugin/SteamInvitePolicy.cs" Link="SteamInvitePolicy.cs" />
+    <Compile Include="../../plugin/SteamInviteContext.cs" Link="SteamInviteContext.cs" />
+    <Compile Include="../../plugin/SteamInviteSettingsPolicy.cs" Link="SteamInviteSettingsPolicy.cs" />
+    <Compile Include="../../plugin/SessionPolicy.cs" Link="SessionPolicy.cs" />
+    <Compile Include="../../plugin/SessionSettingPolicy.cs" Link="SessionSettingPolicy.cs" />
+    <Compile Include="../../plugin/SteamPlayProtocol.cs" Link="SteamPlayProtocol.cs" />
+  </ItemGroup>
+</Project>

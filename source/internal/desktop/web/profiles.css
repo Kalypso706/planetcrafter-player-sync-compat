@@ -1,0 +1,64 @@
+.pack-activity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  margin-bottom: 16px;
+  padding: 13px 18px;
+}
+.pack-activity h2 { margin-bottom: 4px; }
+.pack-library-header { flex-wrap: wrap; }
+.pack-description { overflow-wrap: anywhere; white-space: pre-wrap; }
+#pack-dialog { max-width: min(800px, calc(100vw - 26px)); }
+.pack-fields { display: grid; gap: 10px; min-width: 0; }
+.pack-fields .actions { margin-top: 2px; }
+.pack-fields > button { justify-self: start; }
+.pack-warnings { margin: 0; padding-left: 32px; }
+.pack-warnings li + li { margin-top: 6px; }
+.pack-inventory {
+  margin-top: 5px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.pack-inventory h3 { color: var(--accent); }
+.pack-inventory .toolbar input { flex: 1 1 190px; min-width: 0; }
+.pack-inventory .toolbar select { flex: 1 1 130px; min-width: 0; max-width: 250px; }
+.pack-inventory-list,
+.pack-summary {
+  display: grid;
+  gap: 1px;
+  max-height: 38vh;
+  overflow: auto;
+  margin: 0;
+  padding: 1px 8px 1px 0;
+}
+.pack-inventory-row,
+.pack-summary li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  min-width: 0;
+  padding: 7px 8px;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+.pack-inventory-row > div,
+.pack-summary strong { flex: 1 1 170px; overflow-wrap: anywhere; }
+.pack-inventory-row .check { margin-top: 0; }
+.pack-inventory-row p { margin: 3px 0 0 22px; }
+.pack-inventory-row select { flex: 0 1 122px; min-width: 0; }
+.pack-source {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.pack-source summary { cursor: pointer; }
+.pack-source > .pack-fields { margin-top: 10px; }
+.pack-inventory-row > .pack-source-actions {
+  flex-basis: 100%;
+  margin: 0 0 0 22px;
+}

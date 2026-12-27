@@ -1,0 +1,22 @@
+.local-zip-details {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.local-zip-details:empty,
+.local-zip-details[hidden] {
+  display: none;
+}
+.local-zip-files {
+  max-height: 22vh;
+  overflow: auto;
+  margin: 0;
+  padding-inline-start: 22px;
+  overflow-wrap: anywhere;
+}
+.local-zip-digest,
+.local-zip-path {
+  overflow-wrap: anywhere;
+  user-select: text;
+}

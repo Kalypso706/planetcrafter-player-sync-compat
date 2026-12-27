@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta id="desktop-update-state" data-dirty="true" data-apply-safe="false">
+  <title>Player Sync</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/guest-session.css">
+  <link rel="stylesheet" href="/mod-manager.css">
+  <link rel="stylesheet" href="/repairs.css">
+  <link rel="stylesheet" href="/live-modules.css">
+  <link rel="stylesheet" href="/profile-vault.css">
+  <script src="/app.js" defer></script>
+  <script src="/guest-history.js" defer></script>
+  <script src="/guest-session.js" defer></script>
+  <script src="/preflight.js" defer></script>
+  <script src="/presence.js" defer></script>
+  <script src="/repairs.js" defer></script>
+  <script src="/signed-repairs.js" defer></script>
+  <script src="/live-modules.js" defer></script>
+  <script src="/suggestions.js" defer></script>
+  <script src="/mod-manager.js" defer></script>
+  <script src="/profile-vault.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <svg class="landscape" viewBox="0 0 720 96" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1">
+            <stop stop-color="#242654"/><stop offset="1" stop-color="#c47e92"/>
+          </linearGradient>
+          <linearGradient id="moon" x2=".3" y2="1">
+            <stop stop-color="#ffe3b4"/><stop offset="1" stop-color="#ef8d84"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#sky)" d="M0 0h720v96H0z"/>
+        <circle cx="415" cy="63" r="53" fill="url(#moon)"/>
+        <path stroke="#fff2da" stroke-width="1.6" d="M232 64h112m-86 5h33m168-32h45m-37 4h19M355 50h32"/>
+        <path fill="#fff5de" d="M321 19h2v2h-2zm-95 16h2v2h-2zm289-20h2v2h-2zm43 24h2v2h-2zM352 28l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/>
+        <path fill="#64557d" d="M0 74l279-22 46 14 27-9 44 13 28-11 24 5 82-22 66 21 124-9v42H0z"/>
+        <path fill="#37385f" d="M0 57l258 15 42-14 76 24 49-8 27 6 66-28 29-3 37-21 136 9v59H0z"/>
+        <path fill="#181e37" d="M0 60l230-6 48 14 39 4 27 11 69 6 60-8 56-18 37-1 46-27 108-13v74H0z"/>
+      </svg>
+      <div class="brand">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+          <circle cx="24" cy="24" r="15"/>
+          <ellipse cx="24" cy="24" rx="24" ry="6" transform="rotate(-30 24 24)"/>
+          <circle cx="39" cy="7" r="2" fill="currentColor" stroke="none"/>
+        </svg>
+        <div><span>The Planet Crafter</span><h1>Player Sync</h1></div>
+      </div>
+      <div class="masthead-controls">
+        <span id="connection" class="connection" role="status">Connecting…</span>
+        <button id="inventory-toggle" type="button" aria-controls="inventory-panel" aria-expanded="false">Profiles</button>
+        <button id="mod-manager-toggle" type="button" aria-haspopup="dialog" aria-controls="mod-manager">Mods</button>
+        <button id="suggestions-open" type="button" aria-haspopup="dialog" aria-controls="suggestion-dialog" disabled>Suggested Mods and Patches</button>
+      </div>
+    </header>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <section class="card" id="first-setup" aria-labelledby="first-title" hidden>
+      <h2 id="first-title">Set up mod synchronization</h2>
+      <p id="first-status" role="status"></p>
+      <p id="first-step" class="hint"></p>
+      <div class="actions"><button id="review-setup" type="button">Review game setup</button></div>
+    </section>
+
+    <div id="session-workspace" class="workspace">
+    <section class="card multiplayer" aria-labelledby="session-title">
+      <div class="section-heading">
+        <h2 id="session-title">Multiplayer session</h2>
+        <p id="session-role" class="row-meta" role="status">Session role · Unassigned</p>
+      </div>
+      <div class="session-controls">
+        <p id="guest-session-status" class="row-meta" role="status">Checking session…</p>
+        <p id="guest-return-status" class="hint" role="status" hidden></p>
+        <section id="manager-session-source" class="fields" aria-labelledby="manager-selection-label" hidden>
+          <h3 id="manager-selection-label"></h3>
+          <p id="manager-loaded-label" class="hint" hidden></p>
+          <p id="manager-selection-status" class="row-meta" role="status"></p>
+          <div class="actions"><button id="manager-review-setup" type="button" hidden>Review installation</button></div>
+        </section>
+        <label id="session-manager-option" class="fields" hidden>
+          Mod manager for this session
+          <select id="session-manager" disabled></select>
+        </label>
+        <div id="session-start-actions" class="actions">
+          <button id="guest-session-host" class="primary" type="button" aria-controls="initialization" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Host a session
+          </button>
+          <button id="steam-guest-open" type="button" aria-controls="initialization steam-guest-task" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h12m-5-5 5 5-5 5M14 3h6v18h-6"/></svg><span id="steam-guest-open-label">Join a session</span>
+          </button>
+        </div>
+        <div class="actions launch-suggestion" id="launch-suggestion" hidden>
+          <button id="launch-suggestions-review" class="suggestion-link" type="button" aria-haspopup="dialog" aria-controls="suggestion-dialog">
+            Review Suggested Mods and Patches
+          </button>
+        </div>
+        <label id="vanilla-option" class="hint" hidden>
+          <input id="play-without-mods" type="checkbox"> Play without mods
+        </label>
+        <div id="initialization" class="fields" hidden>
+          <p id="initialization-status" role="status" tabindex="-1"></p>
+          <div id="initialization-actions" class="actions" hidden>
+            <button id="initialization-cancel" type="button" hidden>Cancel session setup</button>
+            <button id="initialization-use-vortex" class="primary" type="button" hidden>Use Vortex and retry</button>
+            <button id="initialization-update-vortex" class="primary" type="button" hidden>Update through Vortex</button>
+            <button id="initialization-review" type="button" hidden>Review installation</button>
+            <button id="initialization-review-suggestions" class="primary" type="button" aria-haspopup="dialog" aria-controls="suggestion-dialog" hidden>Review Suggested Mods and Patches</button>
+            <button id="initialization-retry" type="button" hidden>Retry setup</button>
+            <button id="initialization-back" type="button" hidden>Back to multiplayer controls</button>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="guest-session-details" type="button" hidden>Session details</button>
+          <button id="guest-session-end" type="button" hidden>End session</button>
+        </div>
+        <div id="host-launch" class="fields" hidden>
+          <p id="host-launch-status" role="status"></p>
+          <p id="host-launch-manager" class="hint" hidden></p>
+          <div id="host-launch-review" hidden></div>
+          <div class="actions">
+            <button id="host-launch-cancel" type="button" hidden>Cancel host launch</button>
+            <button id="host-launch-repair" type="button" hidden>Review game setup</button>
+          </div>
+        </div>
+        <p id="steam-readiness" class="hint" role="status"></p>
+        <section id="steam-guest-task" class="fields" aria-labelledby="steam-guest-title" hidden>
+          <h3 id="steam-guest-title" tabindex="-1">Join through Steam</h3>
+          <p id="steam-guest-next" role="status"></p>
+          <section id="steam-launch-options" class="fields prerequisite-card" aria-labelledby="steam-launch-options-title" hidden>
+            <h4 id="steam-launch-options-title">Steam setup</h4>
+            <p id="steam-launch-options-status" class="hint" role="status"></p>
+          </section>
+          <div id="steam-launch-notice" class="fields" hidden>
+            <p id="steam-launch-status" role="status"></p>
+            <p id="steam-launch-recovery" class="hint" hidden></p>
+          </div>
+          <section id="guest-package-recovery" class="fields" aria-labelledby="guest-package-title" hidden>
+            <h3 id="guest-package-title">Required guest packages</h3>
+            <p id="guest-package-status" role="status"></p>
+            <ul id="guest-package-list"></ul>
+            <div class="actions">
+              <button id="guest-package-start" class="primary" type="button">Get missing mods</button>
+              <button id="guest-package-cancel" type="button" hidden>Cancel package check</button>
+            </div>
+            <input id="guest-package-file" type="file" accept=".zip,application/zip" hidden>
+          </section>
+          <div class="actions">
+            <button id="steam-guest-setup" type="button">Open installation settings</button>
+            <button id="steam-guest-back" type="button">Back to multiplayer controls</button>
+          </div>
+        </section>
+        <p id="steam-host-refusal" class="notice" role="status" hidden></p>
+        <details id="steam-invitation-help" class="hint">
+          <summary>Steam invitation help</summary>
+          <ul>
+            <li>Host an online world and choose Invite friends in Planet Crafter.</li>
+            <li>On the guest PC, keep Player Sync open. When Steam setup is ready, choose Play Game in the Steam invitation.</li>
+            <li>If chat stays on Starting game, choose Open Steam. Review the Planet Crafter prompt in the main Steam window and select Continue for the invitation you accepted.</li>
+            <li>“No internet connection” can appear after several kinds of join failure. Check both game versions and ask for a fresh invite from the loaded world. Review any confirmed compatibility report before changing mods.</li>
+          </ul>
+        </details>
+      </div>
+      <div class="launch" data-launch>
+        <p id="launch-status" class="row-meta" role="status">Connect a game installation to continue.</p>
+        <div id="local-launch-actions" class="actions">
+          <button id="play" class="primary" type="button" disabled>Play</button>
+          <button id="check-launch" type="button" disabled>Check launch</button>
+        </div>
+        <div id="launch-review" hidden></div>
+        <div id="compatibility-warning" class="notice" hidden></div>
+        <div id="steam-match" hidden>
+          <p id="steam-status" role="status"></p>
+          <label id="steam-choice">Choose a Steam friend <select id="steam-friend"></select></label>
+          <div id="steam-plan" hidden></div>
+        </div>
+      </div>
+      <div id="session-advanced-actions" class="actions"></div>
+      <div id="session-extra-tools" class="session-tools">
+        <section id="steam-presence" class="fields" aria-labelledby="steam-presence-title">
+          <h3 id="steam-presence-title">Steam Friends</h3>
+          <p id="presence-status" class="row-meta" role="status">Checking Steam…</p>
+          <p id="presence-hint" class="hint" hidden></p>
+          <ul id="presence-friends" class="presence-list" aria-label="Online Steam friends" hidden></ul>
+        </section>
+      </div>
+    </section>
+
+    <section id="game-setup-card" class="card setup" aria-labelledby="setup-title">
+      <h2 id="setup-title" tabindex="-1">Game setup</h2>
+      <p id="installation-status" class="row-meta"></p>
+      <details id="installation-options" open>
+        <summary>Installation</summary>
+        <form id="installation-form" class="fields">
+          <label for="manager">Mod manager</label>
+          <select id="manager" required disabled>
+            <option value="">Choose a manager</option>
+            <option value="r2modman">r2modman</option>
+            <option value="thunderstore">Thunderstore Mod Manager</option>
+            <option value="vortex">Vortex</option>
+            <option value="modconfmenu">ModConfMenu</option>
+            <option value="manual">Manual installation</option>
+          </select>
+          <label for="installation">Game or BepInEx folder</label>
+          <input id="installation" list="installations" autocomplete="off" spellcheck="false" required disabled>
+          <datalist id="installations"></datalist>
+          <div class="actions">
+            <button id="discover-installations" type="button" disabled>Find installations</button>
+            <button id="connect-installation" type="submit" disabled>Use installation</button>
+            <button id="discard-installation" type="button" hidden>Discard setup edits</button>
+          </div>
+          <p id="discovery-status" class="row-meta" role="status"></p>
+        </form>
+      </details>
+      <div class="fields">
+        <div class="actions">
+          <button id="inspect-setup" type="button" disabled>Check dependencies</button>
+          <button id="setup-action" type="button" hidden></button>
+          <button id="retry-provision" type="button" hidden>Retry automatic setup</button>
+        </div>
+        <p id="setup-status" class="row-meta" role="status"></p>
+        <p id="vortex-update-status" class="row-meta" role="status" tabindex="-1" hidden></p>
+        <p id="bridge-update-status" class="row-meta" role="status" hidden></p>
+        <div id="provision-status" class="fields" hidden>
+          <p id="provision-message" role="status"></p>
+          <ul id="provision-components" class="pack-summary"></ul>
+        </div>
+        <div id="setup-help" class="actions"></div>
+        <div id="setup-handoff" hidden></div>
+      </div>
+      <div class="fields profile-section">
+        <div id="profile-list-slot">
+          <div id="profile-selection-controls" class="fields">
+            <label id="profile-selection-label" for="profile">Active mod profile</label>
+            <select id="profile" disabled><option value="">Choose a profile</option></select>
+            <div class="actions">
+              <button id="activate-profile" type="button" disabled>Activate profile</button>
+              <button id="create-profile" type="button" disabled>Create profile</button>
+            </div>
+            <p id="profile-status" class="row-meta" role="status"></p>
+          </div>
+        </div>
+        <div id="setup-advanced-actions" class="actions"><button id="advanced-options" type="button" aria-expanded="false" aria-controls="advanced-panel">Advanced Options</button></div>
+        <section id="advanced-panel" class="fields" aria-labelledby="advanced-options" hidden>
+          <section id="advanced-guest-details" class="fields" aria-labelledby="advanced-guest-title" hidden>
+            <h3 id="advanced-guest-title">Guest files and history</h3>
+            <div id="guest-session-statistics" class="fields" hidden>
+              <p id="steam-guest-progress" class="hint" hidden></p>
+              <details id="guest-package-audit" hidden>
+                <summary>Guest package verification details</summary>
+                <ul id="guest-package-audit-list" class="pack-summary"></ul>
+              </details>
+            </div>
+            <section id="guest-history-mount" class="fields">
+              <details id="guest-history" class="fields">
+                <summary>Guest session history</summary>
+                <p id="guest-history-status" class="hint" role="status"></p>
+                <ol id="guest-history-entries" class="pack-summary" hidden></ol>
+                <div class="actions"><button id="guest-history-refresh" type="button">Refresh history</button></div>
+              </details>
+            </section>
+          </section>
+          <div class="fields profile-cleanup">
+            <label for="profile-to-manage">Profile to manage</label>
+            <select id="profile-to-manage" disabled aria-describedby="profile-cleanup-guidance profile-remove-guidance"></select>
+            <div class="actions">
+              <button id="backup-profile" type="button" disabled>Back up profile</button>
+              <button id="remove-profile" type="button" disabled>Back up and remove</button>
+            </div>
+            <p id="profile-cleanup-guidance" class="hint">Backups save Player Sync’s mod list. Installed files stay where they are.</p>
+            <p id="profile-remove-guidance" class="hint" hidden></p>
+            <button id="refresh-profile" type="button" aria-describedby="refresh-profile-help" disabled>Review installed mods missing from this profile</button>
+            <p id="refresh-profile-help" class="hint">Compare this saved list with the mods the game can load. Saving changes only the list.</p>
+            <form id="profile-restore-form" class="fields">
+              <label for="profile-backup">Profile backup</label>
+              <select id="profile-backup" disabled></select>
+              <p id="profile-backup-details" class="hint"></p>
+              <div id="profile-restore-actions" class="fields" hidden>
+                <label for="profile-restore-name">Restore as (optional)</label>
+                <input id="profile-restore-name" maxlength="80" disabled>
+                <div class="actions">
+                  <button id="restore-profile-backup" type="submit" disabled>Restore as a new profile</button>
+                  <button id="discard-profile-backup" type="button" disabled>Discard backup</button>
+                </div>
+              </div>
+            </form>
+            <p id="profile-cleanup-status" class="hint" role="status"></p>
+            <div class="actions">
+              <button id="select-restored-profile" type="button" hidden>Select restored profile</button>
+            </div>
+            <p id="profile-cleanup-error" class="field-error" role="alert" hidden></p>
+          </div>
+          <details id="steam-launch-options-advanced">
+            <summary>Steam launch setup</summary>
+            <div class="fields">
+              <p id="steam-launch-options-advanced-status" class="hint" role="status"></p>
+              <div class="actions">
+                <button id="steam-launch-options-enable" type="button" hidden>Enable automatic setup</button>
+                <button id="steam-launch-options-restore" type="button" hidden>Undo automatic setup</button>
+              </div>
+              <div id="steam-launch-options-value" class="fields" hidden>
+                <p>For manual setup, open <strong>The Planet Crafter → Properties → General</strong> in Steam. Save any existing <strong>Launch Options</strong> before changing them. If the field is empty, paste this command.</p>
+                <label for="steam-launch-options-text">Steam launch options</label>
+                <input id="steam-launch-options-text" type="text" readonly autocomplete="off" spellcheck="false">
+                <div class="actions"><button id="steam-launch-options-copy" type="button">Copy launch options</button></div>
+                <p id="steam-launch-options-copy-status" class="hint" role="status"></p>
+              </div>
+            </div>
+          </details>
+          <details id="advanced-multiplayer">
+            <summary>Multiplayer options</summary>
+            <div class="fields">
+              <div id="local-compare-tools">
+                <details id="local-play-options">
+                  <summary>Optional Steam mod comparison</summary>
+                  <p class="hint">Start the game and compare deployed mod files with a friend before joining a world.</p>
+                  <div class="actions">
+                    <button id="compare-host" type="button" disabled>Play and compare as host</button>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </details>
+          <details id="native-library" hidden>
+            <summary>Vortex profile snapshots</summary>
+            <div class="fields">
+              <p class="hint">Choose your mods in Vortex and deploy the assigned profile. After the first capture, PlayerSync checks for changes when the assigned Vortex deployment updates. Select a snapshot to play.</p>
+              <p id="native-source" class="row-meta"></p>
+              <button id="native-capture" type="button">Capture assigned profile</button>
+              <label for="native-saved">PlayerSync templates</label>
+              <select id="native-saved"></select>
+              <p id="native-detail" class="hint"></p>
+              <div class="actions">
+                <button type="button" id="native-use">Use snapshot</button>
+                <button type="button" id="native-return">Return to Vortex</button>
+              </div>
+              <p id="native-status" role="status"></p>
+            </div>
+          </details>
+          <div id="vortex-panel" class="fields" hidden>
+            <label for="vortex-profile">Vortex profile</label>
+            <select id="vortex-profile"></select>
+            <div class="actions">
+              <button id="read-vortex" type="button">Refresh Vortex profiles</button>
+              <button id="capture-vortex" type="button" disabled>Create from deployed Vortex profile</button>
+            </div>
+            <p id="vortex-status" class="row-meta" role="status"></p>
+          </div>
+          <div id="advanced-profile-tools" class="actions">
+            <button id="repairs-toggle" type="button" aria-haspopup="dialog" aria-controls="live-repairs">Repairs</button>
+            <button id="assistant-toggle" type="button" aria-controls="assistant-panel" aria-expanded="false">Assistant</button>
+            <button id="vault-settings-open" type="button" aria-haspopup="dialog" aria-controls="profile-vault-dialog">Online profile records</button>
+          </div>
+          <details id="advanced-diagnostics">
+            <summary>Diagnostics</summary>
+            <section aria-labelledby="runtime-mod-title">
+              <h3 id="runtime-mod-title">Runtime mod status</h3>
+              <p id="runtime-mod-status" role="status">Waiting for Player Sync.</p>
+              <p id="runtime-mod-timestamps" class="hint"></p>
+              <details id="runtime-mod-details" hidden>
+                <summary>Reported mods and recent changes</summary>
+                <p id="runtime-mod-counts" class="hint"></p>
+                <ul id="runtime-mod-rows" class="pack-summary" aria-label="Recognized mods"></ul>
+                <h4>Recent changes</h4>
+                <ul id="runtime-mod-changes" class="pack-summary" aria-label="Recent runtime changes"></ul>
+              </details>
+              <details id="runtime-last-error" hidden>
+                <summary>Last error’s runtime snapshot</summary>
+                <p id="runtime-last-error-status" class="hint"></p>
+                <p id="runtime-last-error-counts" class="hint"></p>
+                <ul id="runtime-last-error-rows" class="pack-summary" aria-label="Recognized mods at last error"></ul>
+                <h4>Changes preceding the sample</h4>
+                <ul id="runtime-last-error-changes" class="pack-summary" aria-label="Mod changes before last error"></ul>
+              </details>
+              <p class="hint">Player Sync displays recognized mods and recent changes here even when error sharing is off. This view contains no error text.</p>
+            </section>
+            <section class="mod-report-status" aria-labelledby="mod-report-title">
+              <h3 id="mod-report-title">Mod error reports</h3>
+              <p id="mod-report-counts" role="status"></p>
+              <p class="hint">Use ModConfMenu → PlanetCrafter Player Sync → Reporting to change automatic reporting. Debug logs stay on this computer.</p>
+            </section>
+            <label class="session-ui-choice">
+              <input id="workflow-reports" type="checkbox" aria-describedby="workflow-reports-description" disabled>
+              Share multiplayer workflow diagnostics
+            </label>
+            <p id="workflow-reports-description" class="hint">Send workflow stages, timings, and file transfer counts to the Player Sync service. Reports exclude Steam IDs, invite codes, chat, file paths, mod lists, and logs.</p>
+            <p id="workflow-reports-status" role="status"></p>
+            <section id="support-shortcut" aria-labelledby="support-shortcut-title" hidden>
+              <h3 id="support-shortcut-title">Remote support</h3>
+              <p id="support-shortcut-status" class="hint"></p>
+              <div class="actions">
+                <button id="support-shortcut-open" type="button" aria-haspopup="dialog">Open Remote support</button>
+                <button id="support-shortcut-hide" type="button">Hide shortcut</button>
+                <button id="support-shortcut-reset" type="button" hidden>Use automatic setting</button>
+              </div>
+            </section>
+          </details>
+          <details id="advanced-updates">
+            <summary>Update settings</summary>
+            <div id="update-tools" class="fields" hidden>
+              <p class="hint">Player Sync checks for updates in the background. To update offline, put the signed desktop-session.json and your platform’s ZIP in the folder below.</p>
+              <label for="update-inbox">Offline update folder</label>
+              <input id="update-inbox" type="text" readonly spellcheck="false">
+              <div class="actions">
+                <button id="update-copy" type="button">Copy folder path</button>
+                <button id="update-check" type="button">Check for updates</button>
+                <button id="update-toggle" type="button">Pause automatic updates</button>
+              </div>
+            </div>
+          </details>
+        </section>
+      </div>
+    </section>
+
+    <svg class="session-orbit" viewBox="0 0 480 460" fill="none" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="orbit-glow">
+          <stop stop-color="#49589f" stop-opacity=".42"/>
+          <stop offset="1" stop-color="#414d89" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="orbit-world" x1=".2" y1="0" x2=".62" y2=".93">
+          <stop stop-color="#99e1e0"/><stop offset=".085" stop-color="#5571a1"/>
+          <stop offset=".42" stop-color="#343965"/><stop offset="1" stop-color="#10152a"/>
+        </linearGradient>
+        <clipPath id="orbit-limb"><circle cx="240" cy="230" r="113"/></clipPath>
+      </defs>
+      <circle cx="240" cy="230" r="222" fill="url(#orbit-glow)"/>
+      <g stroke="#c6d4f3" stroke-linecap="round">
+        <path d="M73 128h.5M94 322h.5M139 67h.5M285 42h.5M360 334h.5M407 215h.5M395 272h.5M227 385h.5M247 82h.5M135 358h.5M163 240h.5M320 396h.5M51 254h.5M329 101h.5" stroke-width="2" opacity=".55"/>
+        <path d="M118 137h8m-4-4v8M382 299h6m-3-3v6M203 61h5m-2.5-2.5v5" opacity=".7"/>
+      </g>
+      <circle cx="240" cy="230" r="162" stroke="#586997" stroke-opacity=".31" stroke-dasharray="2 6"/>
+      <circle cx="336" cy="100" r="19" fill="url(#moon)"/>
+      <g transform="rotate(-26 240 230)">
+        <ellipse cx="240" cy="230" rx="210" ry="50" stroke="#70bfce" stroke-opacity=".36"/>
+        <circle cx="240" cy="230" r="113" fill="url(#orbit-world)"/>
+        <g clip-path="url(#orbit-limb)">
+          <path fill="#b4dfef" opacity=".2" d="M129 164l60-11 23 5 39-6 82 8-19 4-78-1-40 8-67 2zM134 193l50-7 75 6-71 1-15 5z"/>
+          <path fill="#22274b" opacity=".7" d="M116 210l40-6 20 6 67-12 27 9 34-3 66 6v27H116z"/>
+          <path fill="#111831" opacity=".5" d="M123 241l48-19 57 12 36-9 40 7 62-17v129H127z"/>
+        </g>
+        <path d="M30 230a210 50 0 0 0 420 0" stroke="#83d7dc" stroke-width="1.7"/>
+        <circle cx="383" cy="266.6" r="9" stroke="#84efe0" opacity=".45"/>
+        <circle cx="383" cy="266.6" r="4.5" fill="#84efe0"/>
+        <circle cx="59" cy="204.7" r="4.5" fill="#ffa58d"/>
+      </g>
+    </svg>
+
+    <section id="inventory-panel" class="card" aria-labelledby="inventory-title" hidden>
+      <header class="section-heading">
+        <h2 id="inventory-title" tabindex="-1">Profile inventory</h2>
+        <button id="inventory-close" class="icon-button" type="button" aria-label="Close profile inventory">×</button>
+      </header>
+      <div class="actions">
+        <button id="inventory-refresh" type="button" disabled>Refresh profiles</button>
+        <p id="inventory-status" class="row-meta" role="status"></p>
+      </div>
+      <label for="inventory-source">Profile to inspect</label>
+      <select id="inventory-source" disabled></select>
+      <div id="inventory-selection" class="fields" hidden>
+        <p id="inventory-evidence" class="row-meta"></p>
+        <p id="inventory-note" class="hint"></p>
+        <details id="inventory-inspect" class="inventory-details">
+          <summary>Inspect inventory</summary>
+          <ul id="inventory-packages" class="inventory-list" tabindex="0" aria-label="Profile entries"></ul>
+        </details>
+        <label for="inventory-other">Compare with</label>
+        <select id="inventory-other"></select>
+        <div class="actions">
+          <button id="inventory-compare" type="button">Compare profiles</button>
+          <button id="inventory-validate" type="button">Validate local files</button>
+          <button id="inventory-assist" type="button">Ask Assistant</button>
+        </div>
+        <p id="inventory-validate-tip" class="hint"></p>
+        <div id="inventory-result-area" class="fields" hidden>
+          <p id="inventory-result" class="row-meta" role="status"></p>
+          <div id="inventory-plan"></div>
+          <div id="inventory-prepared" class="actions" hidden>
+            <button id="inventory-play" type="button" class="primary" aria-describedby="inventory-play-status">Play isolated copy</button>
+            <p id="inventory-play-status" class="hint" role="status"></p>
+          </div>
+        </div>
+        <details id="inventory-clone-review" class="inventory-details" hidden>
+          <summary>Clone profile</summary>
+          <p id="inventory-clone-evidence" class="hint"></p>
+          <form id="inventory-clone" class="fields">
+            <label for="inventory-clone-name">Clone name</label>
+            <div class="assistant-draft-actions">
+              <input id="inventory-clone-name" maxlength="64" required>
+              <button id="inventory-clone-save" type="submit" class="primary">Save inactive clone</button>
+            </div>
+          </form>
+        </details>
+      </div>
+      <details id="inventory-warnings" class="inventory-details" hidden>
+        <summary id="inventory-warning-title">Discovery notes</summary>
+        <ul id="inventory-warning-list" class="inventory-list" tabindex="0" aria-label="Discovery notes"></ul>
+      </details>
+    </section>
+
+    <section id="assistant-panel" class="card" aria-labelledby="assistant-title" hidden>
+      <header class="section-heading">
+        <h2 id="assistant-title" tabindex="-1">AI Assistant</h2>
+        <button id="assistant-close" class="icon-button" type="button" aria-label="Close AI Assistant">×</button>
+      </header>
+      <div class="assistant-settings">
+        <label class="session-ui-choice">
+          <input id="assistant-enabled" type="checkbox" aria-describedby="assistant-sharing" disabled>
+          Enable AI chat and automatic analysis
+        </label>
+        <p id="assistant-sharing" class="hint">Send chat and relevant game diagnostics to the Player Sync AI service. Keep secrets and personal information out of chat.</p>
+      </div>
+      <div id="assistant-inventory" class="assistant-proposal" hidden>
+        <p id="assistant-inventory-context" class="hint"></p>
+        <button id="assistant-inventory-remove" type="button">Remove profile context</button>
+      </div>
+      <div id="assistant-log" role="log" aria-label="Assistant conversation" tabindex="0"></div>
+      <p id="assistant-empty" class="hint">Ask about mods, setup, or a recent failure.</p>
+      <div id="assistant-check-proposal" class="assistant-proposal" hidden>
+        <p class="hint">The assistant suggests checking dependencies for the selected installation.</p>
+        <button id="assistant-apply" type="button">Run dependency check</button>
+      </div>
+      <form id="assistant-draft-proposal" class="assistant-proposal" hidden>
+        <div class="assistant-draft-copy">
+          <p id="assistant-draft-title">Save a separate ModPack with these changes</p>
+          <p class="hint">The saved ModPack contains DLL pins only. Use the original packages for configuration and assets.</p>
+          <p id="assistant-draft-include" class="hint"></p>
+          <p id="assistant-draft-exclude" class="hint"></p>
+        </div>
+        <label for="assistant-draft-name">Draft name</label>
+        <div class="assistant-draft-actions">
+          <input id="assistant-draft-name" maxlength="64" required>
+          <button id="assistant-draft-save" type="submit">Save draft</button>
+        </div>
+      </form>
+      <p id="assistant-status" class="row-meta" role="status"></p>
+      <form id="assistant-form" class="fields">
+        <label for="assistant-question">Message</label>
+        <textarea id="assistant-question" rows="2" maxlength="1200" required disabled></textarea>
+        <div class="actions assistant-actions">
+          <button id="assistant-send" class="primary" type="submit" disabled>Send</button>
+          <button id="assistant-clear" type="button" disabled>Clear conversation</button>
+        </div>
+      </form>
+    </section>
+
+    </div>
+    <footer>
+      <details>
+        <summary>Desktop updates<span id="desktop-version" class="row-meta"></span></summary>
+        <p id="update-status" role="status"></p>
+        <div class="actions">
+          <button id="update-apply" type="button" disabled>Apply Update</button>
+          <a id="update-download" href="https://github.com/supere989/planetcrafter-player-sync/releases/latest" target="_blank" rel="noopener noreferrer" hidden>Download the latest launcher</a>
+        </div>
+      </details>
+    </footer>
+  </main>
+
+  <dialog id="suggestion-dialog" aria-labelledby="suggestion-title">
+    <header class="dialog-header">
+      <h2 id="suggestion-title" tabindex="-1">Suggested Mods and Patches</h2>
+      <button id="suggestions-close" class="icon-button" type="button" aria-label="Close suggested mods and patches">×</button>
+    </header>
+    <div class="pairing-body">
+      <p id="suggestion-status" role="status"></p>
+      <div id="suggestion-rows" class="fields"></div>
+      <p id="suggestion-feedback" role="status"></p>
+      <input id="suggestion-file" type="file" accept=".zip,application/zip" aria-label="Select the original Nexus ZIP" hidden>
+      <div class="actions">
+        <button id="suggestion-refresh" type="button">Check again</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="mod-manager" aria-labelledby="mod-manager-title">
+    <div class="mm-layout">
+      <header class="mm-header">
+        <div>
+          <h2 id="mod-manager-title" tabindex="-1">Mod Manager</h2>
+          <p id="mod-manager-profile" class="mm-subtitle"></p>
+        </div>
+        <button id="mod-manager-close" class="icon-button" type="button" aria-label="Close Mod Manager">×</button>
+      </header>
+      <div class="mm-content">
+        <nav class="mm-navigation" aria-label="Mod Manager sections">
+          <button type="button" data-mm-tab="packages" aria-pressed="true">Packages</button>
+          <button type="button" data-mm-tab="settings" aria-pressed="false">Configuration</button>
+          <button type="button" data-mm-tab="bindings" aria-pressed="false">Key bindings</button>
+          <button type="button" data-mm-tab="guards" aria-pressed="false">Conflict guards</button>
+          <button type="button" data-mm-tab="repairs" aria-pressed="false">Repair preview</button>
+        </nav>
+        <section class="mm-editor" aria-labelledby="mm-section-title">
+          <div class="mm-editor-heading">
+            <div>
+              <h3 id="mm-section-title" tabindex="-1">Packages</h3>
+              <p id="mm-summary" class="mm-subtitle"></p>
+            </div>
+            <button id="mod-manager-choose-zip" type="button" hidden>Install ZIP</button>
+            <input id="mod-manager-zip" type="file" accept=".zip,application/zip" aria-label="Choose a mod ZIP" hidden>
+          </div>
+          <div id="mod-manager-review" class="mm-review" hidden>
+            <h4 id="mm-review-title"></h4>
+            <p id="mm-review-summary" class="mm-subtitle"></p>
+            <ul id="mm-review-files" class="mm-review-files" hidden></ul>
+            <div class="mm-actions">
+              <button id="mm-review-cancel" type="button">Cancel</button>
+              <button id="mm-review-confirm" class="primary" type="button">Install</button>
+            </div>
+          </div>
+          <div id="mm-tools" class="mm-tools" hidden>
+            <input id="mod-manager-search" type="search" aria-label="Filter mods or settings" placeholder="Filter packages">
+            <label id="mm-needs-review" hidden><input id="mm-review-only" type="checkbox"> Needs review</label>
+          </div>
+          <div id="mod-manager-items" class="mm-items"></div>
+          <nav id="mod-manager-pages" class="mm-pages" aria-label="Mod Manager pages" hidden>
+            <p id="mod-manager-page-count" class="mm-subtitle" role="status"></p>
+            <div class="mm-actions">
+              <button id="mod-manager-previous" type="button" aria-controls="mod-manager-items">Previous page</button>
+              <button id="mod-manager-more" type="button" aria-controls="mod-manager-items">Next page</button>
+            </div>
+          </nav>
+        </section>
+      </div>
+      <footer class="mm-footer">
+        <div class="mm-feedback">
+          <p id="mod-manager-status" role="status" aria-live="polite"></p>
+          <p id="mod-manager-error" class="field-error" role="alert" hidden></p>
+        </div>
+        <div class="mm-actions">
+          <button id="vault-mods-open" type="button" aria-haspopup="dialog" aria-controls="profile-vault-dialog">Saved mod profiles</button>
+          <button id="mod-manager-refresh" type="button">Refresh</button>
+          <button id="mod-manager-prepare" class="primary" type="button" hidden>Prepare editable profile</button>
+          <button id="mod-manager-play" class="primary" type="button" hidden>Play profile</button>
+        </div>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog id="profile-vault-dialog" aria-labelledby="profile-vault-title">
+    <header class="dialog-header">
+      <h2 id="profile-vault-title" tabindex="-1">Saved mod profiles</h2>
+      <button id="vault-close" class="icon-button" type="button" aria-label="Close saved mod profiles">×</button>
+    </header>
+    <div class="pairing-body vault-content">
+      <p id="vault-sharing">Enable automatic saving to record installed mods, supported settings and the last state Player Sync observed in game. You and authorized Player Sync support staff can read the record.</p>
+      <p id="vault-retention" class="hint">The service removes records after 180 days without an update. Passwords, invite codes, local paths and private profile names stay on this device.</p>
+      <p id="vault-status" class="row-meta" role="status">Checking saved profiles…</p>
+      <div class="actions">
+        <button id="vault-enable" class="primary" type="button" aria-describedby="vault-sharing vault-retention" hidden>Enable profile saving</button>
+        <button id="vault-refresh" type="button" hidden>Save current profile</button>
+        <button id="vault-disable" type="button" hidden>Stop saving</button>
+        <button id="vault-delete" type="button" aria-controls="vault-delete-review" aria-expanded="false" hidden>Delete server copy</button>
+      </div>
+      <div id="vault-support-patches" class="fields" hidden>
+        <label class="vault-support-choice">
+          <input id="vault-support-patches-allowed" type="checkbox" aria-describedby="vault-support-patches-help" disabled>
+          Allow automatic support patches
+        </label>
+        <p id="vault-support-patches-help" class="hint">Requires profile saving and multiplayer mod sharing. Player Sync installs signed patches for matching builds in your managed profile after Planet Crafter closes.</p>
+      </div>
+      <section id="vault-delete-review" class="vault-review" aria-labelledby="vault-delete-heading" hidden>
+        <h3 id="vault-delete-heading">Delete all saved profiles for this Player Sync installation?</h3>
+        <p>This stops automatic saving and removes the server copy, including the record available to support. Your local mods and settings stay in place.</p>
+        <div class="actions">
+          <button id="vault-delete-cancel" type="button">Cancel</button>
+          <button id="vault-delete-confirm" type="button">Delete saved profiles</button>
+        </div>
+      </section>
+      <div id="vault-reference" class="fields" hidden>
+        <label for="vault-reference-value">Support reference</label>
+        <p class="hint">Share this reference directly with Player Sync support so staff can find your saved profiles.</p>
+        <div class="vault-reference-fields">
+          <input id="vault-reference-value" type="text" readonly autocomplete="off" spellcheck="false">
+          <button id="vault-reference-copy" type="button">Copy reference</button>
+        </div>
+      </div>
+      <p id="vault-feedback" class="hint" role="status" hidden></p>
+      <section id="vault-profile" class="fields" aria-label="Profile record" hidden>
+        <label for="vault-profile-select">Saved profile</label>
+        <select id="vault-profile-select"></select>
+        <p id="vault-profile-detail" class="hint"></p>
+        <label for="vault-search">Filter mods</label>
+        <input id="vault-search" type="search" autocomplete="off" spellcheck="false" placeholder="Mod ID or version">
+        <ul id="vault-mods" aria-label="Mods in saved profile"></ul>
+        <nav class="actions" aria-label="Saved mod pages">
+          <button id="vault-previous" type="button">Previous</button>
+          <p id="vault-page-count" class="hint"></p>
+          <button id="vault-next" type="button">Next</button>
+        </nav>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog id="live-repairs" aria-labelledby="repairs-title">
+    <div class="repair-layout">
+      <header class="repair-header">
+        <div>
+          <h2 id="repairs-title" tabindex="-1">Live repairs</h2>
+          <p id="repair-session" class="hint"></p>
+        </div>
+        <button id="repairs-close" class="icon-button" type="button" aria-label="Close Live repairs">×</button>
+      </header>
+      <nav class="repair-navigation" aria-label="Live repairs sections">
+        <button type="button" data-repair-panel="repair-game-panel" aria-controls="repair-game-panel" aria-pressed="true">This game</button>
+        <button id="live-modules-tab" type="button" data-repair-panel="live-modules-panel" aria-controls="live-modules-panel" aria-pressed="false">Repair modules</button>
+        <button id="signed-repairs-tab" type="button" data-repair-panel="signed-repairs-panel" aria-controls="signed-repairs-panel" aria-pressed="false">Signed repairs</button>
+        <button type="button" data-repair-panel="repair-history-panel" aria-controls="repair-history-panel" aria-pressed="false">History</button>
+        <button id="repair-support-tab" type="button" data-repair-panel="repair-peer-panel" aria-controls="repair-peer-panel" aria-pressed="false">Remote support</button>
+      </nav>
+      <div class="repair-scroll">
+        <section id="repair-game-panel" class="repair-section" aria-labelledby="repair-game-title">
+          <h3 id="repair-game-title" tabindex="-1">Current game repairs</h3>
+          <p id="repair-game-note" class="hint">Checking the Player Sync bridge…</p>
+          <p id="repair-incident-note" class="hint"></p>
+          <section id="repair-local-review" class="repair-review" aria-labelledby="repair-local-review-title" hidden>
+            <h4 id="repair-local-review-title"></h4>
+            <p class="hint">Confirm the request in F7 → PlanetCrafter Player Sync → View collision guards. The change lasts for this session.</p>
+            <div class="repair-actions">
+              <button id="repair-local-cancel" type="button">Cancel</button>
+              <button id="repair-local-confirm" class="primary" type="button">Send to game</button>
+            </div>
+          </section>
+          <p id="repair-local-operation" class="repair-outcome" role="status" hidden></p>
+          <ul id="repair-current-list" class="repair-list" aria-label="Repairs in this game"></ul>
+        </section>
+        <section id="live-modules-panel" class="repair-section" aria-labelledby="live-modules-title" hidden>
+          <h3 id="live-modules-title" tabindex="-1">Repair modules</h3>
+          <p id="live-modules-status" class="hint" role="status">Checking the repair modules…</p>
+          <details class="repair-card" id="live-modules-import">
+            <summary>Import a signed module</summary>
+            <form id="live-modules-form" class="fields">
+              <p class="hint">A repair module runs code with the game's permissions. Import packages from a publisher you trust.</p>
+              <label for="live-modules-manifest">Signed manifest (.json)</label>
+              <input id="live-modules-manifest" type="file" accept=".json,application/json" required>
+              <label for="live-modules-dll">Repair module (.dll)</label>
+              <input id="live-modules-dll" type="file" accept=".dll" aria-describedby="live-modules-dll-help">
+              <p id="live-modules-dll-help" class="hint">For a revocation, select the signed manifest alone.</p>
+              <button id="live-modules-import-submit" type="submit">Verify and import</button>
+            </form>
+          </details>
+          <section id="live-modules-review" class="repair-review" aria-labelledby="live-modules-review-title" hidden>
+            <h4 id="live-modules-review-title"></h4>
+            <p class="hint" id="live-modules-review-target"></p>
+            <p class="hint" id="live-modules-review-digest"></p>
+            <p class="hint">Confirm the request in ModConfMenu → PlanetCrafter Player Sync → View collision guards.</p>
+            <div class="repair-actions">
+              <button id="live-modules-cancel" type="button">Cancel</button>
+              <button id="live-modules-send" class="primary" type="button">Send to game</button>
+            </div>
+          </section>
+          <p id="live-modules-feedback" class="repair-outcome" role="status" hidden></p>
+          <ul id="live-modules-list" class="repair-list" aria-label="Imported repair modules"></ul>
+        </section>
+        <section id="signed-repairs-panel" class="repair-section" aria-labelledby="signed-repairs-title" hidden>
+          <h3 id="signed-repairs-title" tabindex="-1">Signed repairs</h3>
+          <p id="signed-repairs-status" class="hint" role="status">Checking the signed repair registry…</p>
+          <div class="repair-card fields">
+            <label for="signed-repairs-inbox">Watched repair folder</label>
+            <input id="signed-repairs-inbox" type="text" readonly spellcheck="false">
+            <div class="repair-actions">
+              <button id="signed-repairs-copy" type="button">Copy folder path</button>
+              <button id="signed-repairs-import" type="button">Import signed JSON</button>
+              <input id="signed-repairs-file" type="file" accept=".json,application/json" aria-label="Select a signed repair package" hidden>
+            </div>
+          </div>
+          <section id="signed-repairs-offer" class="repair-card fields" hidden>
+            <h4 id="signed-repairs-offer-title"></h4>
+            <p id="signed-repairs-offer-details" class="hint"></p>
+            <code id="signed-repairs-offer-hash" class="hint"></code>
+          </section>
+          <div class="repair-actions">
+            <button id="signed-repairs-activate" type="button" hidden>Review activation</button>
+            <button id="signed-repairs-withdraw" type="button" hidden>Review withdrawal</button>
+          </div>
+          <section id="signed-repairs-review" class="repair-review" aria-labelledby="signed-repairs-review-title" hidden>
+            <h4 id="signed-repairs-review-title"></h4>
+            <p class="hint">Confirm the request in ModConfMenu → PlanetCrafter Player Sync → View collision guards.</p>
+            <div class="repair-actions">
+              <button id="signed-repairs-cancel" type="button">Cancel</button>
+              <button id="signed-repairs-confirm" class="primary" type="button">Send to game</button>
+            </div>
+          </section>
+          <p id="signed-repairs-feedback" class="repair-outcome" role="status"></p>
+        </section>
+        <section id="repair-history-panel" class="repair-section" aria-labelledby="repair-history-title" hidden>
+          <h3 id="repair-history-title" tabindex="-1">Recent repair activity</h3>
+          <p id="repair-history-note" class="hint"></p>
+          <p id="repair-history-counts" class="hint repair-stats"></p>
+          <ol id="repair-history-list" class="repair-list" aria-label="Recent repair activity"></ol>
+        </section>
+        <section id="repair-peer-panel" class="repair-section" aria-labelledby="repair-peer-title" hidden>
+          <div class="repair-heading-row">
+            <h3 id="repair-peer-title" tabindex="-1">Remote support</h3>
+            <button id="repair-peer-revoke" type="button" hidden>End connection</button>
+          </div>
+          <p id="repair-peer-status" class="hint" role="status">Checking connection availability…</p>
+          <div id="repair-peer-start" class="repair-peer-start" hidden>
+            <section class="repair-card" aria-labelledby="repair-host-title">
+              <h4 id="repair-host-title">Get help with your game</h4>
+              <p class="hint">Share a one-time code with a person you trust. You decide which requests to approve.</p>
+              <button id="repair-peer-host" type="button" disabled>Create host code</button>
+            </section>
+            <form id="repair-peer-helper" class="repair-card" aria-labelledby="repair-helper-title">
+              <h4 id="repair-helper-title">Help another player</h4>
+              <label for="repair-peer-input">Code from the host</label>
+              <input id="repair-peer-input" type="text" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+              <button id="repair-peer-connect" type="submit">Use host code</button>
+            </form>
+          </div>
+          <section id="repair-peer-offer" class="repair-review" aria-labelledby="repair-peer-code-title" hidden>
+            <h4 id="repair-peer-code-title">One-time host code</h4>
+            <p class="hint">Send this code privately to the person helping you.</p>
+            <div class="repair-code-row">
+              <input id="repair-peer-code" type="text" aria-label="Host code to share" autocomplete="off" spellcheck="false" readonly>
+              <button id="repair-peer-copy" type="button">Copy code</button>
+            </div>
+          </section>
+          <section id="repair-peer-verify" class="repair-review" aria-labelledby="repair-peer-phrase-title" hidden>
+            <h4 id="repair-peer-phrase-title">Compare your verification phrase</h4>
+            <p class="hint">Compare the phrase over a separate, trusted channel like a voice call. Continue when both phrases match.</p>
+            <p><samp id="repair-peer-phrase" class="repair-phrase"></samp></p>
+            <div class="repair-actions">
+              <button id="repair-peer-confirm" class="primary" type="button">Phrases match</button>
+            </div>
+          </section>
+          <form id="repair-peer-request-form" class="repair-card" aria-labelledby="repair-peer-request-title" hidden>
+            <h4 id="repair-peer-request-title">Request host approval</h4>
+            <div class="repair-request-fields">
+              <label>Repair <select id="repair-peer-repair" required></select></label>
+              <label>Action
+                <select id="repair-peer-action">
+                  <option value="inspect">Inspect build and repair status</option>
+                  <option value="withdraw">Pause repair for this session</option>
+                  <option value="restore">Resume repair for this session</option>
+                </select>
+              </label>
+            </div>
+            <button id="repair-peer-send" type="submit">Send request</button>
+          </form>
+          <section id="repair-peer-review" class="repair-review" aria-labelledby="repair-peer-review-title" hidden>
+            <h4 id="repair-peer-review-title" tabindex="-1"></h4>
+            <p id="repair-peer-scope" class="hint"></p>
+            <div class="repair-actions">
+              <button id="repair-peer-decline" type="button">Decline</button>
+              <button id="repair-peer-approve" class="primary" type="button">Approve</button>
+            </div>
+          </section>
+          <p id="repair-peer-wait" class="repair-outcome" role="status" hidden></p>
+          <section id="repair-peer-result" class="repair-card" aria-labelledby="repair-peer-result-title" hidden>
+            <h4 id="repair-peer-result-title"></h4>
+            <ul id="repair-peer-result-decisions" class="repair-list" aria-label="Approved repair status"></ul>
+            <ul id="repair-peer-result-builds" class="repair-list" aria-label="Approved mod build checksums"></ul>
+          </section>
+        </section>
+      </div>
+      <footer class="repair-footer">
+        <p id="repair-feedback" class="hint" role="status"></p>
+        <button id="repairs-refresh" type="button">Refresh</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog id="remove-profile-dialog" aria-labelledby="remove-profile-title" aria-describedby="remove-profile-description">
+    <header class="dialog-header">
+      <h2 id="remove-profile-title">Remove profile?</h2>
+    </header>
+    <div class="pairing-body">
+      <p id="remove-profile-description"></p>
+      <ul id="remove-profile-preview" class="pack-summary" aria-label="Mods in this profile" hidden></ul>
+      <p id="remove-profile-error" class="field-error" role="alert" hidden></p>
+      <div class="actions">
+        <button id="remove-profile-cancel" type="button" autofocus>Cancel</button>
+        <button id="remove-profile-confirm" type="button">Back up and remove</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="profile-dialog" aria-labelledby="profile-title">
+    <header class="dialog-header">
+      <h2 id="profile-title">Create profile</h2>
+      <button id="close-profile" class="icon-button" type="button" aria-label="Close profile dialog">×</button>
+    </header>
+    <form id="profile-form" class="fields pairing-body">
+      <label for="profile-name">Profile name</label>
+      <input id="profile-name" maxlength="80" required>
+      <p class="profile-flow">
+        <span><strong>From</strong> <span id="profile-flow-source"></span></span>
+        <span aria-hidden="true">→</span>
+        <span><strong>To</strong> <span id="profile-flow-destination"></span></span>
+      </p>
+      <p id="profile-scan" role="status"></p>
+      <section id="profile-additions" class="fields" aria-labelledby="profile-additions-title" hidden>
+        <h3 id="profile-additions-title"></h3>
+        <ul id="profile-addition-items" class="pack-summary"></ul>
+      </section>
+      <label id="profile-bridge-option" class="session-ui-choice" hidden>
+        <input id="profile-update-bridge" type="checkbox">
+        <span id="profile-bridge-change"></span>
+      </label>
+      <details id="profile-inventory" hidden>
+        <summary id="profile-inventory-label">Included mods</summary>
+        <ul id="profile-items" class="pack-summary"></ul>
+      </details>
+      <p id="profile-error" class="field-error" role="alert" hidden></p>
+      <p id="profile-save-note" class="hint" hidden></p>
+      <div class="actions">
+        <button id="cancel-profile" type="button">Cancel</button>
+        <button id="save-profile" class="primary" type="submit" disabled>Save and activate</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../plugin/LoadedPluginBinary.cs" Link="LoadedPluginBinary.cs" />
+    <Reference Include="Mono.Cecil">
+      <HintPath>$(InventoryCecilPath)</HintPath>
+    </Reference>
+  </ItemGroup>
+  <Target Name="CheckInventoryCecil" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(InventoryCecilPath)')" Text="Set InventoryCecilPath to an absolute Mono.Cecil.dll path from BepInEx core." />
+  </Target>
+</Project>

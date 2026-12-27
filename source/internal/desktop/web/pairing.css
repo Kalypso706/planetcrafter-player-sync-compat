@@ -1,0 +1,37 @@
+.pairing-dialog {
+  max-width: min(520px, calc(100vw - 26px));
+  scroll-padding-top: 70px;
+}
+
+.pairing-body,
+.pairing-entry {
+  display: grid;
+  gap: 10px;
+}
+
+.pairing-dialog :is(.pairing-profile, .pairing-code) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pairing-dialog .pairing-code {
+  width: 100%;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: clamp(.8rem, 3.8vw, 1.1rem);
+  font-weight: 650;
+}
+
+.pairing-dialog .pairing-mods {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.pairing-dialog .pairing-mods summary {
+  cursor: pointer;
+  font-size: .86rem;
+}
+
+.pairing-dialog .pack-summary li {
+  overflow-wrap: anywhere;
+}

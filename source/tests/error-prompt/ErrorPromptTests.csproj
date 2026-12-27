@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json" HintPath="$(MSBuildToolsPath)/Newtonsoft.Json.dll" />
+    <Compile Include="../../plugin/ErrorPromptPolicy.cs" Link="ErrorPromptPolicy.cs" />
+    <Compile Include="../../plugin/GameplayActivity.cs" Link="GameplayActivity.cs" />
+    <Compile Include="../../plugin/RuntimeModChanges.cs" Link="RuntimeModChanges.cs" />
+  </ItemGroup>
+</Project>

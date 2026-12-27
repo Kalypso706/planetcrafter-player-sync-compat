@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlanetCrafter Player Sync</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/profiles.css">
+  <link rel="stylesheet" href="/profiles-plan.css">
+  <link rel="stylesheet" href="/local-mod.css">
+  <link rel="stylesheet" href="/friends.css">
+  <link rel="stylesheet" href="/onboarding.css">
+  <link rel="stylesheet" href="/pairing.css">
+  <link rel="stylesheet" href="/support.css">
+  <link rel="stylesheet" href="/guest-session.css">
+  <script src="/app.js" defer></script>
+  <script src="/profiles-plan.js" defer></script>
+  <script src="/profiles.js" defer></script>
+  <script src="/local-mod.js" defer></script>
+  <script src="/guest-session.js" defer></script>
+  <script src="/launch.js" defer></script>
+  <script src="/host-sync.js" defer></script>
+  <script src="/friend-extras.js" defer></script>
+  <script src="/friends.js" defer></script>
+  <script src="/vortex-profiles.js" defer></script>
+  <script src="/onboarding.js" defer></script>
+  <script src="/pairing.js" defer></script>
+  <script src="/support.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="layout">
+    <aside class="sidebar">
+      <a href="#overview" class="brand">
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="10"/><ellipse cx="20" cy="20" rx="17" ry="5.5" transform="rotate(-30 20 20)"/><circle cx="30.5" cy="11" r="2.5" class="orbit-dot"/></svg></span>
+        <span><strong>Player Sync</strong><small>THE PLANET CRAFTER</small></span>
+      </a>
+      <nav aria-label="Player Sync">
+        <a href="#overview" data-view="overview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overview</a>
+        <a href="#mods" data-view="mods"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg>Mod library</a>
+        <a href="#profiles" data-view="profiles"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l3 3h7a2 2 0 0 1 2 2v10H3Z"/><path d="M7 12h10m-10 3h7"/></svg>ModPack Profiles</a>
+        <a href="#bindings" data-view="bindings"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M6 9h1m3 0h1m3 0h1m3 0h.01M6 12h1m3 0h1m3 0h1m3 0h.01M8 15h8"/></svg>Key bindings</a>
+        <a href="#session" data-view="session"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="12" cy="21" r="2"/><path d="m6.5 6.5 3.4 3.4m7.6-3.4-3.4 3.4M12 15v4"/></svg>Session compatibility</a>
+        <a href="#friends" data-view="friends">Steam Friends</a>
+        <a href="#support" data-view="support">AI Support</a>
+        <a href="#logs" data-view="logs"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Activity</a>
+        <a href="#reports" data-view="reports"><svg viewBox="0 0 24 24"><path d="M20 15a3 3 0 0 1-3 3h-6l-5 3v-3a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3ZM7 9h9m-9 4h6"/></svg>Reports</a>
+        <a href="#repairs" data-view="repairs"><svg viewBox="0 0 24 24"><path d="M20 7l-4 4-3-3 4-4a6 6 0 0 0-8 7l-5 5a2 2 0 1 0 3 3l5-5a6 6 0 0 0 8-7Z"/></svg>Repairs</a>
+        <a href="#settings" data-view="settings"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>Settings</a>
+      </nav>
+      <div class="sidebar-bottom"><span id="monitor-dot" class="dot"></span><span id="monitor-status">Connecting to local app</span></div>
+    </aside>
+    <main id="content" tabindex="-1">
+      <header class="top">
+        <div><p class="eyebrow">PLAYER WORKSPACE</p><h1 id="page-title">Overview</h1></div>
+        <span class="badge connection" id="connection"><span class="dot"></span><span>Checking service</span></span>
+      </header>
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <div id="problem" class="notice error" role="status" hidden></div>
+      <aside id="support-bar" class="support-bar" aria-label="AI Support session" hidden>
+        <div>
+          <a href="#support"><strong>AI Support</strong></a>
+          <p id="support-bar-status" class="row-meta" role="status"></p>
+        </div>
+        <div class="toolbar">
+          <a id="support-review-link" class="button" href="#support" hidden>Review suggestion</a>
+          <button id="support-end" class="danger" type="button">End support</button>
+        </div>
+      </aside>
+      <section id="view-overview" class="view" aria-label="Overview">
+        <ol class="panel onboarding" aria-label="Start a modded session">
+          <li class="onboarding-step" id="onboarding-manager-step">
+            <div class="onboarding-copy">
+              <h2>Select manager</h2>
+              <p class="row-meta" id="onboarding-manager-status" role="status">Choose the manager you use for Planet Crafter.</p>
+            </div>
+            <div class="onboarding-controls">
+              <div class="toolbar">
+                <select id="onboarding-manager" aria-label="Select manager" disabled>
+                  <option value="">Choose manager</option>
+                  <option value="vortex">Vortex</option>
+                  <option value="r2modman">r2modman</option>
+                  <option value="thunderstore">Thunderstore Mod Manager</option>
+                  <option value="modconfmenu">ModConfMenu only</option>
+                  <option value="manual">Manual BepInEx</option>
+                  <option value="unknown" hidden>Read-only monitoring</option>
+                </select>
+                <button id="onboarding-rescan" type="button" hidden>Search again</button>
+                <button id="onboarding-keep" type="button" hidden>Keep current</button>
+              </div>
+              <div class="toolbar" id="onboarding-installations" hidden>
+                <select id="onboarding-installation" aria-label="Detected game installation"></select>
+                <button id="onboarding-use" type="button" class="primary" disabled>Use installation</button>
+              </div>
+              <p id="onboarding-dependency" class="row-meta" hidden></p>
+              <div class="onboarding-links">
+                <button type="button" id="setup-overview" hidden>Full-Auto setup</button>
+                <a href="#settings" id="profile-link">Advanced settings</a>
+              </div>
+            </div>
+          </li>
+          <li class="onboarding-step" id="onboarding-profile-step">
+            <div class="onboarding-copy">
+              <h2>Create or select profile</h2>
+              <p class="row-meta" id="onboarding-profile-status" role="status">Select a manager to begin.</p>
+            </div>
+            <div class="onboarding-controls">
+              <div class="vortex-profiles" id="vortex-profiles" hidden>
+                <label for="vortex-profile">Vortex profile</label>
+                <div class="toolbar">
+                  <select id="vortex-profile" aria-describedby="vortex-profile-status" disabled></select>
+                  <button id="vortex-profile-copy" type="button" disabled>Create from Vortex profile</button>
+                  <button id="vortex-profile-refresh" type="button">Refresh</button>
+                </div>
+                <p class="row-meta" id="vortex-profile-status" role="status"></p>
+                <p class="hint" id="vortex-profile-help">
+                  In Vortex, open Extensions and drop the PlanetCrafter Player Sync Vortex Profiles ZIP into the panel.
+                  Restart Vortex, choose your Planet Crafter profile, and select Deploy Mods.
+                </p>
+              </div>
+              <div class="toolbar">
+                <select id="onboarding-profile" aria-label="Saved ModPack profile" disabled></select>
+                <button id="onboarding-activate" type="button" disabled>Review activation</button>
+                <button id="onboarding-create" type="button" class="primary" disabled>Create profile</button>
+              </div>
+              <div class="onboarding-links"><a href="#profiles">Manage profiles</a> <a href="#support">AI Support</a></div>
+            </div>
+          </li>
+          <li class="onboarding-step" id="onboarding-sync-step">
+            <div class="onboarding-copy">
+              <h2 id="sync-title">Sync with a friend</h2>
+            </div>
+            <div class="onboarding-controls">
+              <div id="guest-session" class="session-controls">
+                <div class="toolbar">
+                  <button id="guest-session-host" type="button" class="primary" disabled>Host a session</button>
+                  <button id="guest-session-join" type="button" disabled>Join a session</button>
+                  <button id="guest-session-details" type="button" hidden>Session details</button>
+                  <button id="guest-session-end" type="button" hidden>End session</button>
+                </div>
+                <p id="guest-session-status" class="row-meta" role="status"></p>
+              </div>
+              <div id="local-play-options" class="onboarding-controls">
+                <fieldset class="onboarding-play-mode" id="onboarding-play-mode" disabled>
+                  <label class="inline-label" for="play-role">Playing as</label>
+                  <select id="play-role" aria-describedby="sync-hint">
+                    <option value="host">Host</option>
+                    <option value="guest">Guest</option>
+                    <option value="solo">Solo</option>
+                  </select>
+                </fieldset>
+                <p class="row-meta" id="sync-hint">Choose Host or Guest to compare mods with a Steam friend when you play.</p>
+                <div id="play-match" class="onboarding-controls" hidden>
+                  <p id="play-status" class="row-meta" role="status"></p>
+                  <div id="play-choice" class="toolbar" hidden>
+                    <select id="play-friend" aria-label="Steam friend to play with"></select>
+                  </div>
+                  <details id="play-review" hidden>
+                    <summary>Review mod differences</summary>
+                    <ul id="play-differences"></ul>
+                  </details>
+                </div>
+                <details class="onboarding-share">
+                  <summary>Share a profile or install mods permanently</summary>
+                  <div class="toolbar">
+                    <button id="onboarding-pair-create" type="button" disabled>Create pairing code</button>
+                    <button id="onboarding-pair-join" type="button" disabled>Enter pairing code</button>
+                  </div>
+                  <div class="onboarding-links">
+                    <button id="overview-share" type="button" disabled>Share profile code or file</button>
+                    <button id="overview-compare" type="button" disabled>Review profile code or file</button>
+                  </div>
+                </details>
+              </div>
+              <div class="onboarding-links" id="onboarding-live-links">
+                <a href="#friends" id="overview-friends" hidden>Steam Friends support</a>
+                <a href="#session" id="overview-check" hidden>Session compatibility</a>
+              </div>
+            </div>
+          </li>
+          <li class="onboarding-step" id="onboarding-launch-step">
+            <div class="onboarding-copy"><h2>Start game</h2></div>
+            <fieldset class="onboarding-controls" id="onboarding-launch-controls" aria-describedby="onboarding-profile-status" disabled>
+              <div class="game-launch" data-launch></div>
+            </fieldset>
+          </li>
+        </ol>
+        <div class="metrics" aria-label="Workspace counts">
+          <a href="#mods" class="metric"><span>Mod library</span><strong id="mods-count">—</strong><small>DLLs in this profile</small></a>
+          <a href="#logs" class="metric"><span>Recent errors</span><strong id="errors-count">—</strong><small>In the activity buffer</small></a>
+          <a href="#reports" class="metric"><span>Report drafts</span><strong id="drafts-count">—</strong><small>Ready for review</small></a>
+          <a href="#repairs" class="metric"><span>Repair packages</span><strong id="repairs-count">—</strong><small>Active in the registry</small></a>
+        </div>
+        <section class="panel" aria-labelledby="desktop-update-title">
+          <header class="panel-header">
+            <h2 id="desktop-update-title">Player Sync updates</h2>
+            <span id="desktop-update-version"></span>
+          </header>
+          <article class="row">
+            <div class="row-body">
+              <p id="desktop-update-status" role="status"></p>
+            </div>
+            <div class="row-actions" id="desktop-update-controls" hidden>
+              <button id="desktop-update-check" type="button">Check for update</button>
+              <button id="desktop-update-toggle" type="button">Pause automatic updates</button>
+            </div>
+          </article>
+        </section>
+        <div class="overview-grid">
+          <section class="panel"><header class="panel-header"><h2>Recent activity</h2><a href="#logs">View activity <span aria-hidden="true">→</span></a></header><div id="overview-events"></div></section>
+          <section class="panel"><header class="panel-header"><h2>Report inbox</h2><a href="#reports">View drafts <span aria-hidden="true">→</span></a></header><div id="overview-drafts"></div></section>
+        </div>
+      </section>
+
+      <section id="view-mods" class="view" aria-label="Mod library" hidden>
+        <p class="intro">Link installed mods to their GitHub repositories and identify their BepInEx log sources.</p>
+        <div class="panel">
+          <header class="panel-header"><h2>Installed mods</h2><label class="inline-label">Filter <input type="search" id="mod-filter" placeholder="Name or path"></label></header>
+          <div id="mod-list"></div>
+        </div>
+      </section>
+
+      <section id="view-profiles" class="view" aria-label="ModPack Profiles" hidden>
+        <p class="intro">Save private mod lists for different worlds or groups. Your mod manager handles installs, updates, and removals.</p>
+        <section class="panel pack-activity" aria-labelledby="pack-activity-title">
+          <div>
+            <h2 id="pack-activity-title">Selected game installation</h2>
+            <p class="row-meta" id="pack-installation"></p>
+            <p class="row-meta" id="pack-active"></p>
+          </div>
+          <div class="toolbar">
+            <button id="pack-restore" type="button" hidden>Restore previous profile</button>
+            <a class="button" href="#overview">Play from Overview</a>
+          </div>
+        </section>
+        <p class="notice error" id="pack-page-error" role="alert" hidden></p>
+        <section class="panel" aria-labelledby="pack-library-title">
+          <header class="panel-header pack-library-header">
+            <div><h2 id="pack-library-title">Saved profiles</h2><p class="row-meta" id="pack-count" aria-live="polite"></p></div>
+            <div class="toolbar">
+              <button id="pack-refresh" type="button">Refresh</button>
+              <button id="pack-import" type="button" disabled>Import code or file</button>
+              <button id="pack-new" type="button" class="primary" disabled>New profile</button>
+            </div>
+          </header>
+          <div id="pack-library"></div>
+        </section>
+      </section>
+
+      <section id="view-bindings" class="view" aria-label="Key bindings" hidden>
+        <p class="intro">Review reported keyboard, mouse, and gamepad bindings. Open ModConfMenu with your assigned shortcut or use the game’s controls menu to make changes.</p>
+        <div class="binding-snapshot">
+          <div>
+            <strong>Game snapshot</strong>
+            <p class="row-meta" id="binding-time">No snapshot yet</p>
+          </div>
+          <span id="binding-freshness" class="badge">Checking profile</span>
+        </div>
+        <p id="binding-problem" class="notice error" hidden></p>
+        <div class="panel" id="binding-panel">
+          <header class="panel-header">
+            <div><h2>Bindings</h2><p class="row-meta" id="binding-count" aria-live="polite"></p></div>
+            <div class="toolbar">
+              <label class="inline-label">Device
+                <select id="binding-device"><option value="">All devices</option><option value="keyboard">Keyboard</option><option value="mouse">Mouse</option><option value="gamepad">Gamepad</option><option value="other">Other or unresolved</option></select>
+              </label>
+              <label class="inline-label">Status
+                <select id="binding-status"><option value="">All statuses</option><option value="review">Needs review</option><option value="conflict">Conflicts</option><option value="advisory">Unresolved</option><option value="protected">Protected</option><option value="shared">Shared</option><option value="disabled">Disabled</option><option value="unbound">Unbound</option></select>
+              </label>
+              <label class="inline-label">Search <input id="binding-filter" type="search" placeholder="Action, mod, or binding"></label>
+            </div>
+          </header>
+          <div id="binding-table" class="binding-table" tabindex="0" role="region" aria-label="Reported bindings" hidden>
+            <table>
+              <thead><tr><th scope="col">Action</th><th scope="col">Device and binding</th><th scope="col">Status</th></tr></thead>
+              <tbody id="binding-rows"></tbody>
+            </table>
+          </div>
+          <div id="binding-empty" class="empty">
+            <strong id="binding-empty-title">Waiting for the profile</strong>
+            <p id="binding-empty-message">The bindings appear when the local app has a game snapshot.</p>
+            <a id="binding-empty-link" href="#settings" hidden>Open Profile settings →</a>
+          </div>
+        </div>
+        <details class="panel counters binding-help">
+          <summary>How to review and edit bindings</summary>
+          <div>
+            <p>In a modded game, open <strong>ModConfMenu → PlanetCrafter Player Sync → Key bindings</strong> to review the current list. To change a mod binding, open that mod’s settings in ModConfMenu if it offers an editable control. Use the game’s control settings for its own bindings.</p>
+            <p><strong>Conflict</strong> means actions can overlap. <strong>Unresolved</strong> means the available information does not establish how the binding behaves. <strong>Shared</strong> and <strong>Protected</strong> are reported separately so intentional sharing and reserved keys are easy to identify.</p>
+            <p>This view covers bindings in the snapshot. Mods that use their own input handlers may have additional controls.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="view-session" class="view" aria-label="Session compatibility" hidden>
+        <p class="intro">Review compatibility issues reported when joining or playing a managed multiplayer session.</p>
+        <div class="panel modpack-panel">
+          <div>
+            <h2>Modpack codes</h2>
+            <p class="row-meta">Share your profile’s mod list or compare a code from another player.</p>
+          </div>
+          <div class="toolbar">
+            <button id="modpack-share" type="button" data-modpack="generate" disabled>Share modpack</button>
+            <button id="modpack-review" type="button" data-modpack="compare" class="primary" disabled>Review a code</button>
+          </div>
+          <p id="session-select-profile" class="row-meta"><a href="#settings">Select a profile in Settings →</a></p>
+        </div>
+        <div class="panel">
+          <header class="panel-header">
+            <div><h2>Latest multiplayer check</h2><p class="row-meta" id="session-time"></p></div>
+            <span id="session-status" class="badge" role="status"></span>
+          </header>
+          <div id="session-issues"></div>
+        </div>
+        <p id="session-truncated" class="notice" hidden>The host reported additional differences. Check again after resolving the issues shown here.</p>
+        <div id="session-next" class="panel session-next" hidden>
+          <h2>Before rejoining</h2>
+          <p id="session-manager" class="row-meta"></p>
+          <p class="row-meta">Leave the multiplayer session before applying changes. Confirm the intended builds with the host, restart the modded game, then retry the original invite or join code.</p>
+          <a href="#repairs" class="button">Review repair packages</a>
+        </div>
+      </section>
+
+      <section id="view-friends" class="view" aria-label="Steam Friends" hidden>
+        <p class="intro">Compare mods and investigate errors together in a private support session.</p>
+        <div id="friend-error" class="notice error" role="alert" hidden></div>
+        <div id="friend-notice" class="notice" role="status" hidden></div>
+        <section class="panel friends-panel" aria-labelledby="friends-session-title">
+          <header class="panel-header">
+            <div><h2 id="friends-session-title">Support session</h2><p id="friend-status-detail" class="row-meta"></p></div>
+            <span id="friend-status" class="badge" role="status">Connecting</span>
+          </header>
+          <div id="friend-controls" class="friends-content"></div>
+        </section>
+        <section class="panel friends-panel" id="friend-diagnostics" aria-labelledby="friends-diagnostics-title" hidden>
+          <header class="panel-header"><h2 id="friends-diagnostics-title">Friend diagnostics</h2></header>
+          <div id="friend-diagnostics-content" class="friends-content"></div>
+        </section>
+        <div id="friend-attachments" hidden></div>
+      </section>
+
+      <section id="view-logs" class="view" aria-label="Activity" hidden>
+        <p class="intro">Player Sync watches BepInEx logs in the background. Unmatched sources stay visible for review.</p>
+        <div class="panel">
+          <header class="panel-header"><h2>Game log</h2><div class="toolbar"><label class="inline-label">Level <select id="log-level"><option value="">All levels</option><option value="error">Errors and fatal</option><option value="warning">Warnings</option><option value="info">Info</option></select></label><label class="inline-label">Filter <input type="search" id="log-filter" placeholder="Source or message"></label></div></header>
+          <div id="log-list"></div>
+        </div>
+        <details class="panel counters"><summary>Monitor counters</summary><dl id="stats-list" class="stats"></dl></details>
+      </section>
+
+      <section id="view-reports" class="view" aria-label="Reports" hidden>
+        <p class="intro">Review your report and attachments before sharing them with the triage team. Start a draft here or from ModConfMenu in the game.</p>
+        <div class="panel"><header class="panel-header"><h2>Local drafts</h2><button id="new-report" class="primary" type="button" disabled>New report</button></header><div id="draft-list"></div></div>
+      </section>
+
+      <section id="view-repairs" class="view" aria-label="Repairs" hidden>
+        <p class="intro" id="repair-intro">Review repair packages, follow their upstream pull requests, and manage them in your mod manager.</p>
+        <div class="repair-profile">
+          <div><strong id="repair-manager">Read-only monitoring</strong><p class="row-meta" id="repair-manager-hint"></p></div>
+          <div class="toolbar">
+            <a href="#settings" class="button">Profile settings</a>
+            <button type="button" id="setup-repairs" hidden>Full-Auto setup</button>
+          </div>
+        </div>
+        <div class="notice error" id="manager-problem" role="status" hidden></div>
+        <div class="notice error" id="registry-problem" role="status" hidden></div>
+        <div class="panel">
+          <header class="panel-header"><h2>Package registry</h2><div class="toolbar"><a id="public-catalogue" target="_blank" rel="noopener noreferrer" hidden>Public catalogue ↗</a><span class="badge" id="game-status">Checking game status</span></div></header>
+          <div id="addon-list"></div>
+          <div id="f7-local" hidden></div>
+        </div>
+        <details class="panel counters" id="legacy-repairs" hidden>
+          <summary>Legacy DLL repairs</summary>
+          <p class="legacy-note" id="legacy-note"></p>
+          <div id="repair-list"></div>
+        </details>
+      </section>
+
+      <section id="view-support" class="view" aria-label="AI Support" hidden>
+        <section class="panel" aria-labelledby="support-title">
+          <header class="panel-header">
+            <h2 id="support-title">Guided setup</h2>
+            <span id="support-expiry" class="badge" hidden></span>
+          </header>
+          <div class="fields support-fields">
+            <p id="support-status" class="dialog-text" role="status">Connecting to Player Sync…</p>
+            <p id="support-error" class="field-error" role="alert" hidden></p>
+            <div id="support-entry" class="support-entry" hidden>
+              <div class="support-entry-panel">
+                <h3>Get help</h3>
+                <p class="hint">Invite someone you trust. After you confirm, they can see your manager, app version, update status, profile count, bridge status, and multiplayer setup progress. You review each suggestion and apply changes on this device.</p>
+                <button id="support-start" class="primary" type="button">Create support invite</button>
+              </div>
+              <form id="support-join" class="support-entry-panel">
+                <h3>Help someone</h3>
+                <label for="support-code">Support invite</label>
+                <input id="support-code" class="support-code" maxlength="64" spellcheck="false" autocomplete="off" autocapitalize="characters" placeholder="PSHELP-…" required>
+                <button id="support-join-button" type="submit">Join as helper</button>
+              </form>
+            </div>
+            <div id="support-invitation" class="support-form" hidden>
+              <label for="support-invite">One-time support invite</label>
+              <div class="toolbar">
+                <input id="support-invite" class="support-code" readonly spellcheck="false">
+                <button id="support-copy" type="button">Copy invite</button>
+              </div>
+              <p id="support-copy-status" class="hint" role="status"></p>
+              <p class="hint">Send this code privately to the helper. Ask them to join from AI Support on their device.</p>
+            </div>
+            <div id="support-check" class="support-form" hidden>
+              <h3>Confirm your helper</h3>
+              <p id="support-phrase" class="support-phrase"></p>
+              <p id="support-phrase-help" class="hint"></p>
+              <button id="support-confirm" class="primary" type="button" hidden>Confirm and share setup status</button>
+            </div>
+            <div id="support-player" class="support-form" hidden>
+              <h3 id="support-proposal-title"></h3>
+              <p id="support-proposal-help" class="hint"></p>
+              <div class="toolbar">
+                <button id="support-review" class="primary" type="button">Review step</button>
+                <button id="support-decline" type="button">Decline</button>
+              </div>
+            </div>
+            <div id="support-helper" class="support-form" hidden>
+              <h3>Player’s setup</h3>
+              <dl id="support-peer" class="support-peer"></dl>
+              <form id="support-suggest" class="support-form">
+                <label for="support-step">Suggest a setup step</label>
+                <div class="toolbar">
+                  <select id="support-step" required></select>
+                  <button id="support-send" class="primary" type="submit">Send suggestion</button>
+                </div>
+              </form>
+              <p id="support-outcome" class="hint" role="status"></p>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section id="view-settings" class="view" aria-label="Settings" hidden>
+        <form class="panel form-panel" id="settings-form">
+          <header class="panel-header">
+            <h2>Game profile and service</h2>
+            <button type="button" id="setup-settings" hidden>Full-Auto setup</button>
+          </header>
+          <div class="fields">
+            <label for="profile-manager">How is this profile managed?</label>
+            <select id="profile-manager" name="manager" aria-describedby="profile-manager-hint">
+              <option value="" hidden>Use profile’s saved choice</option>
+              <option value="unknown">Unknown or read-only</option>
+              <option value="vortex">Vortex</option>
+              <option value="r2modman">r2modman</option>
+              <option value="thunderstore">Thunderstore Mod Manager</option>
+              <option value="modconfmenu">ModConfMenu only (in-game)</option>
+              <option value="manual">Manual BepInEx installation</option>
+            </select>
+            <small class="hint" id="profile-manager-hint">Monitor logs and report bugs in read-only mode. Select your mod manager for manager-specific ZIPs.</small>
+            <label for="profile-root">BepInEx folder</label>
+            <input id="profile-root" name="root" spellcheck="false" autocomplete="off" placeholder="Absolute path to the active BepInEx folder" list="profile-roots">
+            <datalist id="profile-roots"></datalist>
+            <small class="hint" id="profile-discovery" role="status">Select a manager to search for its installation.</small>
+            <label for="server-url">Coordination service</label>
+            <input type="url" id="server-url" name="server" required placeholder="http://127.0.0.1:48121" spellcheck="false" autocomplete="off">
+            <small class="hint">Use the address from your repair maintainer. Remote services use HTTPS.</small>
+            <label for="verification-key">Repair verification key</label>
+            <input id="verification-key" name="public_key" spellcheck="false" autocomplete="off" placeholder="Base64 public key supplied by your maintainer">
+            <small class="hint">This key verifies that a repair is signed by the maintainer you trust. Reports work without this key.</small>
+            <p id="settings-error" class="field-error" hidden></p>
+            <div class="actions"><button class="primary" type="submit">Save settings</button></div>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="pack-dialog" aria-labelledby="pack-title">
+    <header class="dialog-header">
+      <h2 id="pack-title">ModPack profile</h2>
+      <button id="pack-close" type="button" class="icon-button" aria-label="Close ModPack Profiles">×</button>
+    </header>
+    <div id="pack-dialog-body" class="fields"></div>
+  </dialog>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <header class="dialog-header"><h2 id="editor-title"></h2><button id="close-editor" type="button" class="icon-button" aria-label="Close dialog">×</button></header>
+    <div id="editor-body"></div>
+  </dialog>
+  <dialog id="setup-dialog" aria-labelledby="setup-title">
+    <header class="dialog-header">
+      <h2 id="setup-title">Full-Auto setup</h2>
+      <button id="close-setup" type="button" class="icon-button" aria-label="Close setup">×</button>
+    </header>
+    <div class="fields">
+      <form id="setup-profile" class="setup-profile">
+        <label for="setup-manager">How is this profile managed?</label>
+        <select id="setup-manager" name="manager" required></select>
+        <label for="setup-root">Game or mod manager profile folder</label>
+        <input id="setup-root" name="root" list="setup-roots" spellcheck="false" autocomplete="off" required>
+        <datalist id="setup-roots"></datalist>
+        <small class="hint" id="setup-discovery" role="status">Choose a detected folder or enter the path to the profile you launch.</small>
+        <div class="toolbar"><button type="submit">Use this profile</button></div>
+      </form>
+      <div id="setup-candidate-help" hidden></div>
+      <div id="setup-checks" class="setup-checks" aria-live="polite"></div>
+      <div id="setup-handoff" class="setup-handoff" hidden></div>
+      <p id="setup-error" class="field-error" role="alert" hidden></p>
+    </div>
+    <div class="actions setup-footer">
+      <button id="setup-refresh" type="button">Check again</button>
+      <button id="setup-action" type="button" class="primary" hidden></button>
+      <button id="setup-next" type="button" class="primary" hidden></button>
+    </div>
+  </dialog>
+  <dialog id="friend-share-dialog" aria-labelledby="friend-share-title">
+    <header class="dialog-header"><h2 id="friend-share-title">Share a ModPack</h2><button type="button" id="friend-share-close" class="icon-button" aria-label="Close">×</button></header>
+    <div class="fields" id="friend-share-body"></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <NoWarn>$(NoWarn);CS0649</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json" HintPath="$(MSBuildToolsPath)/Newtonsoft.Json.dll" />
+    <Compile Include="../BindingPolicy.cs" Link="BindingPolicy.cs" />
+    <Compile Include="../BindingPublisher.cs" Link="BindingPublisher.cs" />
+    <Compile Include="../SteamFriendProtocol.cs" Link="SteamFriendProtocol.cs" />
+    <Compile Include="../RepairChannel.cs" Link="RepairChannel.cs" />
+    <Compile Include="../RepairChannelProtocol.cs" Link="RepairChannelProtocol.cs" />
+    <Compile Include="../RecipeChannel.cs" Link="RecipeChannel.cs" />
+    <Compile Include="../LiveRecipe.cs" Link="LiveRecipe.cs" />
+    <Compile Include="../LiveModule.cs" Link="LiveModule.cs" />
+    <Compile Include="../LiveModuleSdk.cs" Link="LiveModuleSdk.cs" />
+    <Compile Include="../LiveModuleRuntime.cs" Link="LiveModuleRuntime.cs" />
+    <Compile Include="../LiveRepairPolicy.cs" Link="LiveRepairPolicy.cs" />
+    <Compile Include="../LiveRepairSignals.cs" Link="LiveRepairSignals.cs" />
+    <Compile Include="../ModuleChannel.cs" Link="ModuleChannel.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,21 @@
+[
+  {
+    "id": "player-sync",
+    "version": "0.2.0",
+    "name": "Player Sync · F7 reporting",
+    "target": "",
+    "target_guid": "",
+    "before": "",
+    "plugin": "PlayerSyncPlugin.dll",
+    "plugin_guid": "local.planetcrafter.playersync",
+    "plugin_sha256": "f4efefa4d3750472e9eb93961806a12cbd6f457c2f6632ef0fbc3a3321b8c204",
+    "notes": "Report bugs or request a repair through F7. Requires BepInEx 5, ModConfMenu with action contract 1 and the Player Sync desktop. Import one ZIP through your manager. Replace any manually installed 0.1.0 copy first.",
+    "upstream": "supere989/planetcrafter-player-sync",
+    "pr": "",
+    "vortex_url": "https://github.com/supere989/planetcrafter-player-sync/releases/download/v0.2.0/PlanetCrafterPlayerSync-0.2.0-vortex.zip",
+    "vortex_sha256": "ae9e1d9a6e8887a7e8f0d32ce6de20695215d45a97597ac9f7571c1874bc152c",
+    "thunderstore_url": "https://github.com/supere989/planetcrafter-player-sync/releases/download/v0.2.0/PlanetCrafterPlayerSync-0.2.0-thunderstore.zip",
+    "thunderstore_sha256": "0a328a7241150f64ef4beba726941531aecbfacf9a9f2408475d8d4effe33477",
+    "signature": "56Tk93YgTGmG5RqV0bh0pBb2oLfmFOc0HR95rcj4NFxQg2IUQOCvhTUgvU/+p6qGe96NhjAJsvlmapAOXjatCQ=="
+  }
+]

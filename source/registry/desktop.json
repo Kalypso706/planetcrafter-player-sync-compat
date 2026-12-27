@@ -1,0 +1,36 @@
+{
+  "product": "planetcrafter-player-sync",
+  "channel": "stable",
+  "version": "0.6.1",
+  "assets": [
+    {
+      "platform": "linux",
+      "arch": "amd64",
+      "edition": "standard",
+      "size": 134859442,
+      "sha256": "7169390b34049e01176c8e8ea75b2893f6dd4e634bc0cb74a973aac2ff0d3964"
+    },
+    {
+      "platform": "linux",
+      "arch": "amd64",
+      "edition": "full-auto",
+      "size": 135290681,
+      "sha256": "113980387a7df100224c02b3202ee8327b3f53cd49ccdac97893cb3502d538f5"
+    },
+    {
+      "platform": "windows",
+      "arch": "amd64",
+      "edition": "standard",
+      "size": 171275422,
+      "sha256": "d507168debde6ba1193a3e5b5096162b850e61629b87274640cc7c390f3680fc"
+    },
+    {
+      "platform": "windows",
+      "arch": "amd64",
+      "edition": "full-auto",
+      "size": 171706602,
+      "sha256": "dd6a0d5537555c3ab17fb84d5b2f974ab37db3599d1d9096190cdb9a17d736f0"
+    }
+  ],
+  "signature": "RUnCVBdnhk+5Y1XU5YY/eAal5Iulyq+gaOOuatNKbK3qP9/v6QVqepFLNQ4UTm1Sp5c0Bin6wzjc01lv9bVeDg=="
+}

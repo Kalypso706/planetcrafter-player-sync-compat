@@ -1,0 +1,139 @@
+#live-repairs {
+  width: min(790px, calc(100% - 32px));
+  height: min(646px, calc(100dvh - 32px));
+  max-height: none;
+  border-radius: 16px;
+  box-shadow: 0 24px 90px #050815b3;
+  overflow: hidden;
+}
+
+.repair-layout {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  height: 100%;
+}
+
+.repair-header, .repair-heading-row, .repair-footer, .repair-actions, .repair-code-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.repair-header {
+  background: #19243b;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 19px;
+}
+
+.repair-header h2 { font-size: 1.38rem; }
+.repair-header p { margin-top: 3px; }
+.repair-header .icon-button { flex: none; }
+
+.repair-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 7px 17px;
+  border-bottom: 1px solid var(--line);
+  background: #11192b;
+}
+
+.repair-navigation button { border-color: transparent; background: transparent; }
+.repair-navigation button[aria-pressed="true"] {
+  color: var(--accent);
+  background: #22334b;
+  border-color: #354c68;
+}
+
+.repair-scroll {
+  padding: 17px 19px;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  scroll-padding: 14px;
+}
+
+.repair-section, .repair-card, .repair-review, .repair-list, .repair-preview {
+  min-width: 0;
+  display: grid;
+  gap: 9px;
+}
+
+.repair-section h3, .repair-section h4 { margin: 0; }
+.repair-section h3 { font-size: 1.06rem; }
+.repair-section h4 { font-size: .95rem; }
+.repair-section .hint:empty, .repair-row-detail .hint:empty, .repair-list:empty, .repair-footer p:empty { display: none; }
+
+.repair-card, .repair-review, .repair-row, .repair-history-entry, .repair-outcome {
+  background: #121b2e;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 10px 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.repair-card button { justify-self: start; }
+.repair-review { background: #1d293e; border-color: #425472; }
+.repair-list { list-style: none; margin: 0; padding: 0; }
+.repair-heading-row, .repair-actions { flex-wrap: wrap; }
+.repair-actions { justify-content: start; }
+.repair-code-row input { font: .9rem ui-monospace, monospace; }
+.repair-code-row button { flex: none; }
+.repair-phrase { font-size: 1.08rem; font-weight: 600; letter-spacing: .015em; color: var(--accent); }
+
+.repair-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px 12px;
+}
+
+.repair-row-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+}
+
+.repair-state {
+  font-size: .79rem;
+  font-weight: 650;
+  color: var(--muted);
+}
+.repair-state[data-tone="ready"] { color: var(--accent); }
+.repair-state[data-tone="attention"] { color: #ffd695; }
+
+.repair-row-detail > .hint { margin-top: 3px; }
+.repair-stats { font-variant-numeric: tabular-nums; }
+.repair-history-entry time { font-variant-numeric: tabular-nums; }
+.repair-history-entry .repair-list { margin-top: 8px; }
+.repair-outcome { font-size: .88rem; border-inline-start: 3px solid #5e8b90; }
+.repair-peer-start, .repair-request-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 10px;
+}
+.repair-peer-start { align-items: stretch; }
+.repair-request-fields label { display: grid; gap: 5px; }
+.repair-preview label { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px; max-width: 15rem; }
+.repair-footer {
+  justify-content: flex-end;
+  min-height: 54px;
+  padding: 8px 17px;
+  border-top: 1px solid var(--line);
+  background: #11192b;
+}
+.repair-footer p { flex: 1; }
+.repair-footer button { flex: none; }
+
+@media (max-width: 580px) {
+  #live-repairs { width: calc(100% - 16px); height: calc(100dvh - 16px); }
+  .repair-header, .repair-scroll { padding: 12px; }
+  .repair-navigation, .repair-footer { padding: 6px 10px; }
+  .repair-navigation { gap: 3px; }
+  .repair-navigation button { padding-inline: 8px; }
+  .repair-row, .repair-peer-start, .repair-request-fields { grid-template-columns: minmax(0, 1fr); }
+  .repair-row button { justify-self: start; }
+}

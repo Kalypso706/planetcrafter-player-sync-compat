@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "revision": 5,
+  "gameModule": "40300496-8ff8-4d16-bb4a-13de1143f7b8",
+  "repairs": [
+    {
+      "id": "guest-callback",
+      "revision": 1,
+      "handler": "guest-callback",
+      "title": "Guest inventory callbacks",
+      "roles": ["guest"],
+      "activation": "preventive",
+      "configKey": "PreserveGuestInventoryCallbacks",
+      "requires": [
+        {
+          "guid": "com.frozenshtoldts.inventorystacking",
+          "version": "2.0.7",
+          "sha256": "72d47d883099f72d7c13a6b4359aa9305f4e546c81bd6b626353ba6e770de184"
+        }
+      ],
+      "fingerprints": ["inventory-callback-empty"],
+      "conflicts": [],
+      "provenance": "Inventory Stacking watchdog cleared callbacks that the game still needed to consume on guest inventory replies.",
+      "revoked": false
+    },
+    {
+      "id": "architect-ghost",
+      "revision": 1,
+      "handler": "architect-ghost",
+      "title": "Building preview lifetime",
+      "roles": ["host", "guest", "solo", "menu"],
+      "activation": "preventive",
+      "configKey": "GuardArchitectGhostLifetime",
+      "requires": [
+        {
+          "guid": "davemuziek.planetcrafter.architect",
+          "version": "1.6.2",
+          "sha256": "6c4db6b9c96af981871b3f7360f69808a9cbd6ee562f3e9646ab071d2cbe8d59"
+        }
+      ],
+      "fingerprints": ["architect-ghost-destroyed"],
+      "conflicts": [],
+      "provenance": "ARCHITECT reflection helper attempted to read a destroyed preview after build cancellation.",
+      "revoked": false
+    },
+    {
+      "id": "inventory-prefetch",
+      "revision": 1,
+      "handler": "inventory-prefetch",
+      "title": "Inventory prefetch lifetime",
+      "roles": ["host", "guest", "solo", "menu"],
+      "activation": "preventive",
+      "configKey": "GuardInventoryPrefetchLifetime",
+      "requires": [
+        {
+          "guid": "com.frozenshtoldts.inventorystacking",
+          "version": "2.0.7",
+          "sha256": "72d47d883099f72d7c13a6b4359aa9305f4e546c81bd6b626353ba6e770de184"
+        }
+      ],
+      "fingerprints": ["inventory-prefetch-destroyed"],
+      "conflicts": [],
+      "provenance": "Inventory Stacking attempted to refresh nearby containers while the player transform was being destroyed.",
+      "revoked": false
+    },
+    {
+      "id": "manual-mining-key",
+      "revision": 1,
+      "handler": "manual-mining-key",
+      "title": "AutoMine manual key priority",
+      "roles": ["host", "guest", "solo", "menu"],
+      "activation": "preventive",
+      "configKey": "PreferAutoMineManualC",
+      "requires": [
+        {
+          "guid": "aedenthorn.automine",
+          "version": "0.8.6",
+          "sha256": "42c6929bb0c946acf971c4f8f55621c508a516987ee8867db49e0f645ce669c4"
+        },
+        {
+          "guid": "com.frozenshtoldts.inventorystacking",
+          "version": "2.0.7",
+          "sha256": "72d47d883099f72d7c13a6b4359aa9305f4e546c81bd6b626353ba6e770de184"
+        }
+      ],
+      "fingerprints": ["manual-mining-key-conflict"],
+      "conflicts": [],
+      "provenance": "Both mods consume C in their default bindings. This handler gives the manual scan priority when the bindings actually collide.",
+      "revoked": false
+    },
+    {
+      "id": "menu-font-diagnostic",
+      "revision": 1,
+      "handler": "menu-font-diagnostic",
+      "title": "Menu font diagnostics",
+      "roles": ["host", "guest", "solo", "menu"],
+      "activation": "preventive",
+      "configKey": "GuardModConfMenuFontDiagnostic",
+      "requires": [
+        {
+          "guid": "modconfmenu",
+          "version": "1.0.0",
+          "sha256": "1b41661ce6b6ab9ea549fe4ace7894369bd55e6a497ab58eb01f495fa23e964e"
+        }
+      ],
+      "fingerprints": ["font-missing-color"],
+      "conflicts": [],
+      "provenance": "The reviewed ModConfMenu font diagnostic read a color property absent from the font shader when opening F7.",
+      "revoked": false
+    },
+    {
+      "id": "storage-display",
+      "revision": 2,
+      "handler": "storage-display",
+      "title": "Storage display lifetime",
+      "roles": ["host", "guest", "solo"],
+      "activation": "preventive",
+      "configKey": "GuardStorageDisplayLifetime",
+      "requires": [
+        {
+          "guid": "aedenthorn.storagecustomization",
+          "version": "0.7.2",
+          "sha256": "ec28db9cad183cfd4525b5e853e15a750557981f9a35925cad2c4f5714b06c58"
+        }
+      ],
+      "fingerprints": ["storage-display-refresh"],
+      "conflicts": [],
+      "provenance": "On resume, the guard skips storage layout if its display, grid, rectangle or grid parent is missing or destroyed, or if the grid's horizontal scale is zero or nonfinite.",
+      "revoked": false
+    },
+    {
+      "id": "drone-delivery",
+      "revision": 1,
+      "handler": "drone-delivery",
+      "title": "Drone delivery protection",
+      "roles": ["host", "guest", "solo"],
+      "activation": "preventive",
+      "configKey": "GuardDroneDeliveryMoves",
+      "requires": [
+        {
+          "guid": "davemuziek.planetcrafter.architect",
+          "version": "1.6.2",
+          "sha256": "6c4db6b9c96af981871b3f7360f69808a9cbd6ee562f3e9646ab071d2cbe8d59"
+        },
+        {
+          "guid": "com.frozenshtoldts.inventorystacking",
+          "version": "2.0.7",
+          "sha256": "72d47d883099f72d7c13a6b4359aa9305f4e546c81bd6b626353ba6e770de184"
+        }
+      ],
+      "fingerprints": ["drone-cargo-destroyed"],
+      "conflicts": [],
+      "provenance": "Cargo was confirmed destroyed after a storage destination moved during drone delivery. The guard blocks moves of containers still assigned to a delivery.",
+      "revoked": false
+    },
+    {
+      "id": "inventory-empty-grid",
+      "revision": 1,
+      "handler": "inventory-empty-grid",
+      "title": "Empty inventory layout",
+      "roles": ["host", "guest", "solo"],
+      "activation": "preventive",
+      "configKey": "GuardEmptyInventoryGrid",
+      "requires": [
+        {
+          "guid": "aedenthorn.storagecustomization",
+          "version": "0.7.2",
+          "sha256": "ec28db9cad183cfd4525b5e853e15a750557981f9a35925cad2c4f5714b06c58"
+        },
+        {
+          "guid": "com.frozenshtoldts.inventorystacking",
+          "version": "2.0.7",
+          "sha256": "72d47d883099f72d7c13a6b4359aa9305f4e546c81bd6b626353ba6e770de184"
+        }
+      ],
+      "fingerprints": ["inventory-grid-empty"],
+      "conflicts": [],
+      "provenance": "The game tried to copy the first inventory slot's position during a deferred layout with no slots. The guard skips that position copy when the grid is empty.",
+      "revoked": false
+    }
+  ]
+}

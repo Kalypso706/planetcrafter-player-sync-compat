@@ -1,0 +1,28 @@
+name: Vortex profiles
+on:
+  push:
+    branches: [prerelease/vortex-profiles]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.27.x'
+          cache: false
+      - name: Test Vortex profile discovery and deployed files on Windows
+        shell: pwsh
+        run: |
+          go test -count=1 -v ./internal/desktop -run Vortex | Tee-Object -Variable results
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($results -match '--- SKIP:' -or !($results -match '--- PASS: TestVortexAttestedLinkInventory')) {
+            throw 'Windows deployment checks did not run completely.'
+          }
+      - name: Test the Vortex extension and desktop picker
+        run: node --test tests/vortex-extension.test.cjs tests/vortex-profiles-ui.test.cjs

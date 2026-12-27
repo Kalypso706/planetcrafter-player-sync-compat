@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <NoWarn>$(NoWarn);SYSLIB0014</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json" HintPath="$(MSBuildToolsPath)/Newtonsoft.Json.dll" />
+    <Compile Include="../ErrorDelivery.cs" Link="ErrorDelivery.cs" />
+    <Compile Include="../ErrorPromptPolicy.cs" Link="ErrorPromptPolicy.cs" />
+    <Compile Include="../ModDiagnostics.cs" Link="ModDiagnostics.cs" />
+    <Compile Include="../RuntimeModChanges.cs" Link="RuntimeModChanges.cs" />
+    <Compile Include="../ModDiagnosticsFailures.cs" Link="ModDiagnosticsFailures.cs" />
+    <Compile Include="../DroneCargoTrace.cs" Link="DroneCargoTrace.cs" />
+    <Compile Include="../GameplayActivity.cs" Link="GameplayActivity.cs" />
+    <Compile Include="../GameplayContext.cs" Link="GameplayContext.cs" />
+    <Compile Include="../SteamFriendProtocol.cs" Link="SteamFriendProtocol.cs" />
+    <Compile Include="../AssistantDesktop.cs" Link="AssistantDesktop.cs" />
+    <Compile Include="../DraftWriter.cs" Link="DraftWriter.cs" />
+    <Compile Include="../CapturedBugs.cs" Link="CapturedBugs.cs" />
+  </ItemGroup>
+</Project>

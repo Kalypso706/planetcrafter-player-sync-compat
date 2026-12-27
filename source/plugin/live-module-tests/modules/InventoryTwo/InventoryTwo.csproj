@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../FixtureRepair.cs" Link="FixtureRepair.cs" />
+    <ProjectReference Include="../../LiveModuleTests.csproj" Condition="'$(RepairFixtureSdk)' == ''" />
+    <Reference Include="PlayerSyncRepairFixtureSdk" HintPath="$(RepairFixtureSdk)" Condition="'$(RepairFixtureSdk)' != ''" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,8 @@
+#live-modules-import summary, .repair-module-build summary { cursor: pointer; }
+#live-modules-form { margin-top: 10px; min-width: 0; }
+#live-modules-form input { width: 100%; min-width: 0; }
+#live-modules-list .repair-row { grid-template-columns: minmax(0, 1fr); }
+.repair-module-build { font-size: .82rem; }
+.repair-module-build dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; margin: 8px 0 0; }
+.repair-module-build dt { color: var(--muted); }
+.repair-module-build dd { margin: 0; overflow-wrap: anywhere; }

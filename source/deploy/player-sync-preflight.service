@@ -1,0 +1,31 @@
+[Unit]
+Description=PlayerSync session preparation test service
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/libexec/player-sync-preflight -behind-proxy -state /var/cache/player-sync-preflight
+DynamicUser=yes
+CacheDirectory=player-sync-preflight
+CacheDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+AmbientCapabilities=
+Environment=GOMEMLIMIT=64MiB
+MemoryHigh=96M
+MemoryMax=160M
+TimeoutStopSec=15s
+Restart=on-failure
+RestartSec=3s
+
+[Install]
+WantedBy=multi-user.target

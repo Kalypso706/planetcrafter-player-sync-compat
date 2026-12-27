@@ -1,0 +1,24 @@
+.session-controls, .session-ui-choices {
+  display: grid;
+  gap: 8px;
+}
+
+.session-controls .row-meta {
+  margin: 0;
+}
+
+.guest-session-dialog > .field-error {
+  margin: 0 18px 16px;
+}
+
+.session-ui-choices {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px 12px;
+}
+
+.session-ui-choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

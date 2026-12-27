@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../SteamInvitePolicy.cs" Link="SteamInvitePolicy.cs" />
+    <Compile Include="../SteamInviteSettingsPolicy.cs" Link="SteamInviteSettingsPolicy.cs" />
+    <Compile Include="../SessionSettingPolicy.cs" Link="SessionSettingPolicy.cs" />
+  </ItemGroup>
+</Project>

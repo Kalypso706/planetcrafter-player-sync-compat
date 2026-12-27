@@ -1,0 +1,21 @@
+name: Vortex desktop interaction
+on:
+  push:
+    branches: ['release/host-083', 'release/session-090', 'release/presence-091', 'release/1.0.1']
+permissions:
+  contents: read
+jobs:
+  vortex:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Exercise Vortex on a disposable Windows desktop
+        shell: pwsh
+        run: pwsh -NoProfile -File tests/windows_vortex_manager.ps1 -Run

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../PowerReadout.cs" Link="PowerReadout.cs" />
+    <Compile Include="../HudPowerDisplay.cs" Link="HudPowerDisplay.cs" />
+    <Compile Include="../LiveRecipe.cs" Link="LiveRecipe.cs" />
+  </ItemGroup>
+</Project>
