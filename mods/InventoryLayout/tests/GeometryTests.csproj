@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../ViewportGeometry.cs" Link="ViewportGeometry.cs" />
+    <Compile Include="../LayoutGeometry.cs" Link="LayoutGeometry.cs" />
+    <Compile Include="../ViewportDiagnostics.cs" Link="ViewportDiagnostics.cs" />
+  </ItemGroup>
+</Project>

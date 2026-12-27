@@ -1,0 +1,7 @@
+{
+  "name": "GuestCraftPreview",
+  "version_number": "0.1.0",
+  "website_url": "",
+  "description": "Experimental compatibility test for Inventory Stacking 2.0.7 guest crafting from opened chests.",
+  "dependencies": ["BepInEx-BepInExPack-5.4.2305"]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "ExchangeShuttleControl",
+  "version_number": "1.0.0",
+  "website_url": "",
+  "description": "Host-side item-count launches and destination checks for Interplanetary Exchange Shuttles.",
+  "dependencies": ["BepInEx-BepInExPack-5.4.2305"]
+}
