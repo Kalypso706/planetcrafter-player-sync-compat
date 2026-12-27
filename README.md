@@ -39,6 +39,6 @@ Player Sync’s original code is licensed under the [GNU General Public License 
 
 ## Help
 
-[Contact ANSR Labs](https://ansrlabs.org/contact/) for support. Keep invite codes, private reports and account details out of public posts.
+Submit issues on Github. Keep invite codes, private reports and account details out of public posts.
 
 Player Sync is an independent community project. GitHub's **Source code** archives contain these documents. Use **Full-Auto** to install the application.
